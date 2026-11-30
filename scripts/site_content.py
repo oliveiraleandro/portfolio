@@ -141,7 +141,6 @@ def render_case(case, cases, home):
     fields['body'] = blocks(body)
     ordered_slugs = [Path(card['path']).parent.name
                      for card in [home['featured'], *home['archive'], home['experiment']]]
-    ordered_slugs += [key for key in cases if key not in ordered_slugs]
     fields['case_links'] = ''.join(
         f'<li><a href="../{key}/"'
         + (' aria-current="page"' if key == slug else '')

@@ -18,7 +18,7 @@ A home e os seis cases têm fontes de conteúdo separadas do layout. Você não 
 | Textos e card da evolução do portfólio | `projects/portfolio-evolution/content.md` |
 | Frase, contato e mensagens do rodapé compartilhado | `templates/footer.html` |
 
-Os identificadores na home são os nomes das pastas: por exemplo, `datacare` e `sebrae`. Para trocar a ordem, mova os identificadores na lista. Cada projeto deve aparecer uma única vez entre destaque, anteriores e experimento. Ao promover um projeto a destaque, preencha também `title` e `alt` na seção `[card]` do seu Markdown.
+Os identificadores na home são os nomes das pastas: por exemplo, `datacare` e `sebrae`. Para trocar a ordem, mova os identificadores na lista. Cada projeto visível deve aparecer uma única vez entre destaque, anteriores e experimento. A lista de cases no rodapé segue essa mesma seleção. Para ocultar um case, retire-o dessa seleção sem apagar sua pasta: a página continua acessível pelo link direto. Para reexibi-lo, adicione seu identificador novamente. O Sinapse está oculto neste momento. Ao promover um projeto a destaque, preencha também `title` e `alt` na seção `[card]` do seu Markdown.
 
 ## Como editar um case
 

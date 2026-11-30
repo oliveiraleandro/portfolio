@@ -1,13 +1,13 @@
 +++
 name = "Cervello BPMS"
 page_title = "Cervello BPMS"
-description = "Redesenhei uma plataforma de chamados a partir das tarefas mais frequentes da equipe de suporte, com componentes reutilizáveis entre os módulos."
+description = "Concebi formas de parametrizar uma plataforma corporativa e sistematizei interfaces reutilizáveis entre seus módulos, a partir do trabalho das equipes e dos usuários."
 eyebrow = "Cervello BPMS"
-tags = ["Design System", "Enterprise UX", "HTML e CSS"]
+tags = ["Sistematização de interfaces", "Sistemas corporativos", "HTML e CSS"]
 next = "iconatus"
 
 [card]
-description = "Gestão de chamados de suporte"
+description = "Parametrização e evolução de uma plataforma corporativa"
 image = "assets/home/cervello-480.webp"
 
 [captions]
@@ -28,10 +28,12 @@ alt_8 = "Cases"
 
 # Cervello BPMS
 
-Noo dia a dia apareciam dificuldades que nem sempre chegavam à equipe de produto.
+No dia a dia da Cervello, apareciam dificuldades de uso que nem sempre chegavam à equipe de produto. Entender essas situações ajudou a orientar a evolução de uma plataforma corporativa que precisava atender organizações diferentes.
 
-Em 2018 comecei a atuar na Cervello como o único designer e durante cerca de quatro anos trabalhei para elevar a plataforma a um novo patamar de usabilidade e flexibilidade. Iniciei pesquisando referências e conversando com os usuários internos da plataforma, o comercial e o time de produto. A convivência diária com stakeholders e usuários me permitiu desenvolver uma compreensão dos limites e possibilidades do projeto. A partir de um conceito inicial estabelece uma linguagem que fundamentou o design System pra toda plataforma e procedia a redesenhar e validar módulos individuais.
+Em 2018, comecei a atuar na Cervello como o único designer. Durante cerca de quatro anos, trabalhei para ampliar a usabilidade e a flexibilidade da plataforma. Pesquisei referências e conversei com usuários internos, a equipe comercial e o time de produto. Essa convivência me ajudou a compreender os limites e as possibilidades do sistema antes de propor mudanças nos módulos.
 
-Um dos grandes desafios era a natureza whitelabel da plataforma. Apresentei uma solução de customização baseada em paletas e um configurador visual para a home, usando drag-and-drop, e complementado por uma biblioteca de imagens royalty free para sustentar essas possibilidades de customização. Do lado do CSS, criei scripts que geravam estilos de cores mantendo o contraste necessário em todas as superfícies da plataforma para garantir acessibilidade.
+A partir de um conceito inicial, estabeleci a linguagem que fundamentou o design system da plataforma e passei a redesenhar e validar módulos individuais. A sistematização de componentes ofereceu uma base reutilizável para a evolução das interfaces.
 
-Os teste com usuário e o feedback da equipe foram positivos. O gerente de produto e a equipe comercial aprovaram o resultado pois a personalização ajudava nas apresentações a clientes com marcas diferentes. Eu atingi o objetivo de modernização da plataforma e a empresa assinou novos contratos nesse período.
+Um dos grandes desafios era a natureza white label da plataforma: cada cliente precisava adaptá-la à própria marca. Propus a parametrização por paletas e um configurador visual para a página inicial, com organização por arrastar e soltar. Uma biblioteca de imagens livres de royalties complementava as opções de personalização. No CSS, criei scripts que geravam estilos de cores mantendo o contraste necessário nas superfícies da plataforma.
+
+Os testes com usuários e o retorno da equipe foram positivos. O gerente de produto e a equipe comercial aprovaram o resultado, e a personalização ajudava nas apresentações a clientes com marcas diferentes. O objetivo de modernização foi atingido, e a empresa assinou novos contratos nesse período.

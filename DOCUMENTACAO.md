@@ -1,10 +1,10 @@
 # Documentação do portfólio
 
-Estado atualizado em 24/09/2026, incluindo versões por idioma. Registros antigos de `design-qa.md` são históricos e podem descrever situações já resolvidas.
+Posicionamento editorial atualizado em 30/11/2026. O inglês permanece suspenso. Registros antigos de `design-qa.md` são históricos e podem descrever situações já resolvidas.
 
 ## Objetivo e escopo
 
-Portfólio de Product/UX Design de Leandro Oliveira, em português brasileiro e inglês americano, com interfaces reais e narrativa sobre problemas, decisões e aprendizados. A implementação publicada é estática: HTML e CSS, com JavaScript pequeno para o contato WhatsApp e preservação de âncoras na troca de idioma. Um gerador Python 3.11+ produz os cases e a home a partir das fontes editoriais, sem framework, dependências externas ou backend. O inglês está suspenso.
+Portfólio de concepção e arquitetura funcional de sistemas digitais de Leandro Oliveira, publicado em português brasileiro, com interfaces reais e narrativa sobre problemas, decisões e aprendizados. A implementação publicada é estática: HTML e CSS, com JavaScript pequeno para o contato WhatsApp e preservação de âncoras na troca de idioma. Um gerador Python 3.11+ produz os cases e a home a partir das fontes editoriais, sem framework, dependências externas ou backend. O inglês está suspenso.
 
 As referências orientam a direção de arte, sem exigir reprodução pixel a pixel. Prioridades: composição editorial, espaço em branco, tipografia forte, interfaces em grande escala, recortes intencionais e mobile em uma coluna. As alterações visuais devem priorizar CSS e preservar os assets originais.
 
@@ -15,7 +15,7 @@ As referências orientam a direção de arte, sem exigir reprodução pixel a pi
 | `index.html` | Home, apresentação, quatro projetos e contato |
 | `projects/sebrae/index.html` | Case de digitalização da avaliação de ecossistemas de inovação |
 | `projects/sinapse/index.html` | Case de automações financeiras e formulários |
-| `projects/cervello/index.html` | Case de redesign de plataforma corporativa |
+| `projects/cervello/index.html` | Case de parametrização e sistematização de plataforma corporativa |
 | `projects/iconatus/index.html` | Case CAP, plataforma imobiliária desktop e mobile |
 | `projects/*/content.md` | Fonte editorial dos cases e dos cards da home (Markdown com campos TOML) |
 | `projects/*/images/` | Screenshots originais dos projetos |

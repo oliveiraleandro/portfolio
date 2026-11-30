@@ -15,3 +15,9 @@ Use a primeira pessoa do singular para descrever sua contribuição. Quando uma 
 Desenvolva uma ideia por parágrafo. Ao apresentar uma decisão, ligue a escolha à situação que a motivou. Se o projeto tinha como objetivo facilitar uma tarefa, descreva isso como objetivo. Só afirme que a tarefa ficou mais fácil quando houver evidência desse resultado.
 
 Na revisão, leia um parágrafo em voz alta e imagine alguém conhecendo o projeto pela primeira vez. Se essa pessoa precisar voltar à frase anterior para descobrir quem agiu, nomeie o responsável. Se encontrar uma sequência de qualidades, procure uma decisão concreta que mostre o que essas qualidades querem dizer.
+
+## Posicionamento profissional
+
+A identidade central é “Concepção e arquitetura funcional de sistemas”. Priorize o domínio de negócio, os processos, as informações e o comportamento das soluções. Design continua sendo uma competência relevante. Arquitetura funcional descreve funcionalidades e suas relações; não atribui arquitetura de software ou responsabilidade de engenharia.
+
+Nas categorias, prefira “Concepção de produtos digitais”, “Sistemas corporativos”, “Sistematização de interfaces”, “Prototipagem funcional” e “Interfaces multiplataforma”, conforme o conteúdo demonstrado. Preserve arquitetura de informação, visualização de dados, pesquisa com usuários e testes de usabilidade. Cargos históricos e termos técnicos como design system e design de interação devem permanecer quando descrevem com precisão a experiência.

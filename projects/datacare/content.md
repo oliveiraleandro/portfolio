@@ -1,14 +1,14 @@
 +++
 name = "Datacare"
 page_title = "Datacare"
-description = "Desenhei ferramentas para ajudar os analistas a examinar os dados e escolher como tratá-los no Datacare."
+description = "Concebi ferramentas de diagnóstico e tratamento de dados no Datacare, articulando a análise dos registros, a configuração de pipelines e o acompanhamento do processamento."
 eyebrow = "Datacare"
-tags = ["Product Design", "Design System", "Visualização de dados"]
+tags = ["Arquitetura funcional", "Sistematização de interfaces", "Visualização de dados"]
 next = "iconatus"
 
 [card]
-title = "Conhecimento em dados, mais acessível para quem trabalha com eles"
-description = "Desenhei uma plataforma de qualidade de dados, reunindo diagnóstico, ferramentas de tratamento e pipelines para apoiar o trabalho dos analistas."
+title = "Do diagnóstico ao processamento de dados"
+description = "Concebi funcionalidades para uma plataforma de qualidade de dados, conectando diagnóstico, ferramentas de tratamento e pipelines no trabalho dos analistas."
 image = "projects/datacare/images/pipeline.png"
 alt = "Interface do Datacare com as etapas do pipeline conectadas."
 
@@ -40,4 +40,10 @@ alt_10 = "Cases"
 
 No Datacare, um analista pode examinar uma amostra de uma base com bilhões de registros antes de decidir como tratá-los. Como único designer da plataforma, trabalhei para que ele pudesse reconhecer um problema nos dados e escolher a ferramenta adequada.
 
-Em construção
+A concepção das ferramentas articula o diagnóstico e a configuração do tratamento. No profiler, o analista examina os dados e acessa ferramentas para tratá-los. As lentes organizam perguntas específicas sobre a base, como quais cadastros podem estar duplicados.
+
+No editor de pipelines, as conexões entre etapas tornam visível o percurso do processamento. O fluxo apresenta validações, tratamento de duplicidades e caminhos alternativos para registros com erro. Essa arquitetura funcional organiza as ações disponíveis e a relação entre elas.
+
+O acompanhamento também faz parte desse percurso. No monitor, o analista consulta a duração, a situação da execução e os arquivos gerados em cada etapa. O painel operacional reúne indicadores de execução e gráficos por ferramenta.
+
+A sistematização das interfaces sustenta essas funcionalidades com componentes para tarefas, conexões e controles. As variações de cor das tabelas e dos gráficos permitem examinar as mesmas informações em diferentes modos de apresentação.

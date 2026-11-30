@@ -1,4 +1,4 @@
-> **Inglês suspenso:** não atualizar o catálogo nem gerar páginas por enquanto. Os HTMLs anteriores estão em `suspended-en/` como `.html.disabled`. As instruções abaixo se aplicam à futura retomada.
+> **Inglês suspenso:** o catálogo e os HTMLs arquivados registram o posicionamento anterior; não representam a apresentação profissional atual. Os HTMLs anteriores estão em `suspended-en/` como `.html.disabled`. As instruções abaixo se aplicam à futura retomada.
 
 # Guia editorial — português brasileiro e inglês americano
 
@@ -53,3 +53,9 @@ As ressalvas sobre ausência de métricas, período curto de medição e impleme
 Quando o inglês for reativado, gere primeiro os HTMLs portugueses com `python3 scripts/build_site.py`. Edite o catálogo, execute `python3 scripts/build_locales.py` e confira o texto completo no HTML gerado. Alguns parágrafos possuem trechos separados por ênfases ou quebras de linha; a tradução precisa funcionar na frase montada. Não edite os arquivos de `en/` diretamente.
 
 Valide a geração com `python3 scripts/build_locales.py --check` e as rotas com `python3 scripts/test_locales.py`.
+
+## Reposicionamento de 30/11/2026
+
+A versão publicada em português passou a apresentar “Concepção e arquitetura funcional de sistemas”. Os arquivos suspensos foram revisados como acervo histórico e não foram reativados ou reescritos parcialmente. Na retomada, traduza os textos atuais completos, incluindo Datacare e o experimento do portfólio, ausentes das antigas páginas inglesas. O catálogo antigo não cobre mais as fontes atuais.
+
+Como referência editorial, use “Digital systems conception and functional architecture” para a área de atuação, “Digital product conception” para concepção de produtos digitais, “Enterprise systems” para sistemas corporativos e “Interface systematization” para sistematização de interfaces. Functional architecture deve descrever funcionalidades e suas relações, sem sugerir software architecture. Preserve os cargos históricos e o termo técnico design system quando pertinente. O glossário anterior documenta a tradução de 2026, não uma regra para restaurar o posicionamento antigo.

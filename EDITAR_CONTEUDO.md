@@ -18,7 +18,7 @@ A home e os seis cases têm fontes de conteúdo separadas do layout. Você não 
 | Textos e card da evolução do portfólio | `projects/portfolio-evolution/content.md` |
 | Frase, contato e mensagens do rodapé compartilhado | `templates/footer.html` |
 
-Os identificadores na home são os nomes das pastas: por exemplo, `datacare` e `sebrae`. Para trocar a ordem, mova os identificadores na lista. Cada projeto visível deve aparecer uma única vez entre destaque, anteriores e experimento. A lista de cases no rodapé segue essa mesma seleção. Para ocultar um case, retire-o dessa seleção sem apagar sua pasta: a página continua acessível pelo link direto. Para reexibi-lo, adicione seu identificador novamente. O Sinapse está oculto neste momento. Ao promover um projeto a destaque, preencha também `title` e `alt` na seção `[card]` do seu Markdown.
+Os identificadores na home são os nomes das pastas: por exemplo, `datacare` e `sebrae`. Para trocar a ordem, mova os identificadores na lista. Cada projeto visível deve aparecer uma única vez entre destaque, anteriores e experimento. A lista de cases no rodapé segue essa mesma seleção. Para ocultar um case, retire-o dessa seleção sem apagar sua pasta: a página continua acessível pelo link direto. Para reexibi-lo, adicione seu identificador novamente. O Sinapse Finance (também referido como Synapse) está temporariamente oculto da home e fora do escopo de revisões gerais. Só revise ou reexiba esse case mediante pedido explícito do autor; a regeneração técnica pode preservá-lo sem mudanças editoriais. A rota direta e o link de próximo case no SEBRAE continuam existentes. Ao promover um projeto a destaque, preencha também `title` e `alt` na seção `[card]` do seu Markdown.
 
 ## Como editar um case
 
@@ -30,7 +30,7 @@ name = "Nome do projeto"
 page_title = "Título da aba e do compartilhamento"
 description = "Descrição para buscas e compartilhamento."
 eyebrow = "Projeto · Desde 2023"
-tags = ["Product Design", "Design System"]
+tags = ["Arquitetura funcional", "Sistematização de interfaces"]
 next = "iconatus"
 
 [card]
@@ -112,3 +112,7 @@ python3 scripts/test_content.py
 python3 scripts/check_styles.py
 python3 scripts/test_locales.py
 ```
+
+## PDF de apresentação
+
+O PDF em `output/pdf/portfolio-leandro-oliveira.pdf` é independente da manutenção do site. Não o atualize nem altere `tmp/pdfs/build_portfolio.py` sem pedido explícito do autor. A atualização de 30/11/2026 foi uma exceção aceita. Consulte também `AGENTS.md` para as exclusões de escopo.

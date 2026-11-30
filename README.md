@@ -1,6 +1,6 @@
 # Portfólio — Leandro Oliveira
 
-Portfólio de Product/UX Design com home e cases de Datacare, SEBRAE, Sinapse Finance, Cervello BPMS, Iconatus (CAP) e evolução do portfólio. Site estático e responsivo em português brasileiro; inglês temporariamente suspenso.
+Portfólio de concepção e arquitetura funcional de sistemas digitais com home e cases de Datacare, SEBRAE, Sinapse Finance, Cervello BPMS, Iconatus (CAP) e evolução do portfólio. Site estático e responsivo em português brasileiro; inglês temporariamente suspenso.
 
 ## Ferramentas utilizadas
 
@@ -82,3 +82,7 @@ linha no desktop, empilhados no celular, assinatura logo abaixo. As fontes
 caligráficas são do sistema; a comparação deve usar o mesmo navegador e sistema
 operacional. O template evita divergência de conteúdo, mas a revisão visual ainda
 é necessária para mudanças em CSS ou fontes.
+
+## Escopo de manutenção
+
+O Sinapse Finance está temporariamente oculto da home e não deve ser revisado ou reexibido sem pedido explícito do autor. O PDF de apresentação também só deve ser atualizado sob solicitação explícita, independentemente de mudanças no site. Essas regras estão em [AGENTS.md](AGENTS.md) e no [guia de edição](EDITAR_CONTEUDO.md).

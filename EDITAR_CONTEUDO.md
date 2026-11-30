@@ -68,7 +68,7 @@ O exemplo é ilustrativo: edite o arquivo existente, preservando seus campos de 
 
 Use `\"` para uma aspa dentro de um campo entre aspas. Em TOML também é possível escrever `description = 'Texto com "aspas".'`. Não remova os delimitadores `+++`.
 
-Depois do título `#`, o primeiro parágrafo é a abertura e os demais formam o corpo. Na evolução do portfólio, todos os parágrafos formam a introdução, pois o layout não tem uma abertura separada. As imagens históricas continuam vindo de `timeline.json`; a seleção e a montagem da timeline ficam em `scripts/build_evolution.py`.
+Depois do título `#`, o primeiro parágrafo é a abertura e os demais formam o corpo. A evolução do portfólio segue essa mesma estrutura: título, parágrafo de abertura e corpo do texto. Mantenha o título na linha que começa com `#`; uma linha em branco encerra o título e inicia um parágrafo. As imagens históricas continuam vindo de `timeline.json`; a seleção e a montagem da timeline ficam em `scripts/build_evolution.py`.
 
 O Markdown aceita parágrafos, `**negrito**`, `*itálico*` ou `_itálico_`, `[texto](https://exemplo.com)`, subtítulos `##` e `###`, e dois espaços no fim de uma linha para uma quebra explícita. `~~palavra~~` preserva o efeito riscado do título da evolução (oculto de leitores de tela, como no layout original). Não use esse efeito para informações essenciais. Listas, tabelas, imagens em Markdown, código e HTML não fazem parte deste formato editorial. Imagens e vídeos continuam organizados nos templates; texto com tags HTML aparece como texto literal.
 

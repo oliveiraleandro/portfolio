@@ -2,7 +2,7 @@
 name = "Datacare"
 page_title = "Datacare"
 description = "Desenhei ferramentas para ajudar os analistas a examinar os dados e escolher como tratá-los no Datacare."
-eyebrow = "Datacare · Desde 2023"
+eyebrow = "Datacare"
 tags = ["Product Design", "Design System", "Visualização de dados"]
 next = "iconatus"
 

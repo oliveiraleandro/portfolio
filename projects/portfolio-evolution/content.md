@@ -14,7 +14,12 @@ alt = "Primeira versão responsiva da home"
 alt_1 = "Evolução visual do portfólio"
 +++
 
-# Um portfólio também  
-é um ~~produto~~ experimento.
+# Um portfólio também é um ~~produto~~ experimento.
 
-Estudo inteligência artificial no meu tempo livre e na minha segunda graduação. Quando decidi redesenhar este portfólio, já assinava o ChatGPT. Aproveitei o projeto para experimentar em quais tarefas de design ele poderia me ajudar.
+Quando decidi redesenhar este portfólio, já assinava o ChatGPT. Aproveitei o projeto para experimentar em quais tarefas de design ele poderia me ajudar.
+
+Nesse tempo de transformação dos processos de trabalho mediados pelo computador, decidi usar o meu próprio portfólio como um experimento dos limites da inteligência artificial na construção de interfaces e apresentação de conteúdo. Tentei fazer o máximo possível usando apenas inteligência artificial, conversando com ChatGPT. Seria possível criar um produto apenas com uma conversa? Não.
+
+É possível utilizar a ia para acelerar processos que você já seria capaz de fazer, e o limite da produtividade se torna a sua capacidade de planejar e revisar o que foi gerado pela inteligência artificial. Mas ao se virar por um momento, ao deixar alguma coisa passar, ao confiar na inteligência artificial, as surpresas aparecem. Mesmo aquilo que parece estável e já realizado ainda é contexto pra IA e passível de mudanças invisíveis pra um usuário desatento. Alguns problemas menores eu simplesmente deixei passar, até para revelar a quem usar esse portfólio que esse não pode ser considerado um produto pleno, isso aqui é um experimento.
+
+O maior aprendizado pra mim nesse processo é a relevância da compartimentação e a separação entre as tarefas que eu faço e o que é ia faz.também não é possível abrir mão de corrigir as coisas manualmente a qualquer momento mesmo quando o projeto já aparece mais maduro. Por outro lado oferecer um contexto apropriado para a IA traz resultados muito melhores, especialmente quando falamos do visual: mesmo um esboço rápido é capaz de transformar os resultados da ia drasticamente.

@@ -2,7 +2,7 @@
 name = "Cervello BPMS"
 page_title = "Cervello BPMS"
 description = "Redesenhei uma plataforma de chamados a partir das tarefas mais frequentes da equipe de suporte, com componentes reutilizáveis entre os módulos."
-eyebrow = "03 / Cervello BPMS"
+eyebrow = "Cervello BPMS"
 tags = ["Design System", "Enterprise UX", "HTML e CSS"]
 next = "iconatus"
 

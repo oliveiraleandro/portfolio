@@ -2,7 +2,7 @@
 name = "Iconatus · CAP"
 page_title = "CAP — Redesign de uma plataforma imobiliária"
 description = "Redesenhei o CAP para que os corretores pudessem consultar os imóveis tanto no computador quanto no celular."
-eyebrow = "04 / Iconatus · CAP"
+eyebrow = "Iconatus: CAP"
 tags = ["Sistemas B2B", "Arquitetura de informação", "Design responsivo", "Visualização de dados"]
 next = "sebrae"
 

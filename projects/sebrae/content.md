@@ -26,7 +26,7 @@ alt_4 = "Seleção de vocações econômicas com peso, representatividade e soma
 alt_5 = "Análise de vocação e potencial com painel de área do projeto"
 alt_6 = "Catálogo de projetos com filtros territoriais e avaliações por município"
 alt_7 = "Comparação de efetividade, integração e maturidade entre 2020 e 2021"
-alt_8 = "Próximo projeto"
+alt_8 = "Cases"
 +++
 
 # Ecossistema de Inovação SEBRAE

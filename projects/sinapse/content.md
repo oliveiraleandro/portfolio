@@ -24,7 +24,7 @@ alt_4 = "Modal de escolha de ferramenta"
 alt_5 = "Modal de mapeamento entre campos de origem e destino"
 alt_6 = "Modal para configurar uma condição"
 alt_7 = "Modal de cálculo com campos disponíveis e operadores"
-alt_8 = "Próximo projeto"
+alt_8 = "Cases"
 +++
 
 # Sinapse Finance

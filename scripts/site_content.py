@@ -139,6 +139,14 @@ def render_case(case, cases, home):
             raise ValueError(f'{slug}: informe abertura e pelo menos um parágrafo de desenvolvimento.')
         fields['lead'] = inline(lead)
     fields['body'] = blocks(body)
+    ordered_slugs = [Path(card['path']).parent.name
+                     for card in [home['featured'], *home['archive'], home['experiment']]]
+    ordered_slugs += [key for key in cases if key not in ordered_slugs]
+    fields['case_links'] = ''.join(
+        f'<li><a href="../{key}/"'
+        + (' aria-current="page"' if key == slug else '')
+        + f'>{escape(cases[key]["name"])}</a></li>'
+        for key in ordered_slugs)
     for section in ('captions', 'accessibility'):
         values = case.get(section, {})
         expected = {key for key in template.get_identifiers() if key.startswith('caption_' if section == 'captions' else 'alt_')}

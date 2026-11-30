@@ -26,7 +26,7 @@ alt_4 = "Home mobile do CAP com módulos e atividades em uma coluna"
 alt_5 = "Busca de ofertas mobile com fotos, resumo e acesso aos anúncios"
 alt_6 = "Visão desktop de localização com mapa e informações da região"
 alt_7 = "Precificação mobile com abas, referências de preço, valorização e liquidez"
-alt_8 = "Próximo projeto"
+alt_8 = "Cases"
 +++
 
 # CAP no computador e no celular

@@ -33,7 +33,7 @@ alt_6 = "Prancha de componentes do pipeline com variações de tarefas, conexõe
 alt_7 = "Painel de lentes com cartões de cadastro, duplicidade e indicadores de negócio"
 alt_8 = "Monitor de processos com etapas de uma execução, duração, status e arquivos disponíveis"
 alt_9 = "Painel operacional com indicadores de execução e gráficos por ferramenta"
-alt_10 = "Próximo projeto"
+alt_10 = "Cases"
 +++
 
 # Como os analistas examinam e tratam dados no Datacare

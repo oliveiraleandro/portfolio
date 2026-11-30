@@ -23,7 +23,7 @@ alt_4 = "Dashboard em modo escuro"
 alt_5 = "Home mobile com notícias e acesso a solicitações"
 alt_6 = "Lista mobile de solicitações com ações de aprovação"
 alt_7 = "Tela mobile de busca de solicitações"
-alt_8 = "Próximo projeto"
+alt_8 = "Cases"
 +++
 
 # Cervello BPMS

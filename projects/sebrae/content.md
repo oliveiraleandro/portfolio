@@ -2,7 +2,7 @@
 name = "SEBRAE"
 page_title = "Ecossistema de Inovação SEBRAE"
 description = "Consultores avaliavam ecossistemas de inovação. Gestores precisavam acompanhar os resultados ao longo do tempo. Como product designer, desenhei os fluxos de avaliação e de consulta aos resultados."
-eyebrow = "01 / SEBRAE"
+eyebrow = "SEBRAE"
 tags = ["Product Design", "Sistemas B2B", "Visualização de dados"]
 next = "sinapse"
 
@@ -33,10 +33,8 @@ alt_8 = "Cases"
 
 Para preencher uma avaliação, o consultor do SEBRAE Paraná precisava alternar entre o formulário, a planilha e o manual do método. O gestor dependia do relatório do consultor para acompanhar os resultados.
 
-Desenhei as telas para os dois grupos. Antes de organizar o formulário, estudei o manual de cerca de 150 páginas e conversei com a equipe do SEBRAE sobre como aplicava o método. Dividi a avaliação em etapas e coloquei a orientação de cada uma junto à pergunta que o consultor precisava responder.
+O Sebrae Paraná tinha uma metodologia pronta de avaliação do ambiente de inovação no estado, centrada em entrevistas com empresas e outras organizações relevantes, normalmente associadas ao ambiente tecnológico do Paraná. Mas no momento que eu comecei a atuar neste projeto era tudo feito no Excel. O foco portanto era construir uma plataforma que traduzisse a metodologia para o ambiente da web. Antes de começar qualquer proposta visual me dediquei a estudar a metodologia do SEBRAE Paraná, dando atenção especial as representações gráficas que ele já utilizavam dos dados, a categorização que eles faziam desses dados, e a nomenclatura utilizada. A partir daí fiz uma proposta visual inicial validada com o cliente.
 
-Mantive os gráficos de radar que os especialistas já conheciam. Nos testes, quem tinha menos familiaridade com o método teve dificuldade para entender alguns termos e ler partes da tela. A revisão das telas incluiu mudanças nos termos e no contraste. Os especialistas reconheceram o método na interface e apontaram outra dificuldade, que aparecia antes mesmo de abrir o formulário.
+Aqueles consultores que eram os usuários primários da plataforma e que estavam familiarizados com a metodologia compreenderam rapidamente a jornada proposta, mas uma dificuldade adicional apareceu no meio do processo. Havia alguma tensão entre o gestor que precisava avaliar o avanço dos projetos, e o consultor que entrevistava as empresas e organizações: esses dois perfis tinham jeitos muito diferentes de interagir com os dados e com os projetos. No final pra sua avisar essa atenção sugeriu uma carga inicial de da que já deixaria os projetos prontos para os consultores interagirem eles não teriam que criar tudo do zero e o gestor ter um ponto de partida estável. Dessa forma, esse não pode ser visto apenas como um projeto de interface mas a experiência vai além e também toca nos processos de trabalho dos usuários.
 
-O catálogo organizava as avaliações por projeto para que o gestor pudesse acompanhar cada iniciativa ao longo do tempo. O consultor começava o dia pensando em quem precisava entrevistar. Para chegar a essa tarefa, tinha de procurar o projeto. Havia pouca margem para mudar o catálogo, então propus incluir projetos já preenchidos. Eles serviam de referência para decidir quanto detalhe registrar na avaliação.
-
-Com a plataforma, os consultores passaram a preencher as avaliações com o manual à mão. Os gestores ganharam acesso ao histórico e aos dados em tempo real e passaram a depender menos dos relatórios. A equipe do SEBRAE destacou a fidelidade ao método. Se retomasse o projeto, começaria pela tarefa do dia na página inicial do consultor e manteria o catálogo para quem acompanha as iniciativas.
+Com a plataforma, os consultores passaram a preencher as avaliações com o manual à mão. Os gestores ganharam acesso ao histórico e aos dados em tempo real e passaram a depender menos dos relatórios. A equipe do SEBRAE destacou a fidelidade ao método.

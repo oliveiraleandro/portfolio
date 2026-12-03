@@ -1,13 +1,13 @@
 +++
 name = "SEBRAE"
 page_title = "Ecossistema de Inovação SEBRAE"
-description = "Traduzi uma metodologia de avaliação de ecossistemas de inovação em fluxos digitais para consultores e gestores do SEBRAE Paraná."
+description = "Consultores avaliavam ecossistemas de inovação. Gestores precisavam acompanhar os resultados ao longo do tempo. Como product designer, projetei os fluxos de avaliação e de consulta aos resultados."
 eyebrow = "SEBRAE"
-tags = ["Análise de negócios", "Digitalização de processos", "Visualização de dados"]
+tags = ["Product Design", "Sistemas B2B", "Visualização de dados"]
 next = "sinapse"
 
 [card]
-description = "Da metodologia de avaliação aos fluxos digitais"
+description = "Avaliação de ecossistemas de inovação"
 image = "assets/home/sebrae-480.webp"
 
 [captions]
@@ -29,14 +29,12 @@ alt_7 = "Comparação de efetividade, integração e maturidade entre 2020 e 202
 alt_8 = "Cases"
 +++
 
-# Da metodologia de avaliação ao sistema digital
+# Ecossistema de Inovação SEBRAE
 
 Para preencher uma avaliação, o consultor do SEBRAE Paraná precisava alternar entre o formulário, a planilha e o manual do método. O gestor dependia do relatório do consultor para acompanhar os resultados.
 
-O SEBRAE Paraná já tinha uma metodologia de avaliação do ambiente de inovação, centrada em entrevistas com empresas e outras organizações relevantes. Quando comecei a atuar no projeto como product designer, o trabalho era feito no Excel. Meu foco foi conceber os fluxos que traduziriam essa metodologia para uma plataforma web.
+O Sebrae Paraná tinha uma metodologia pronta de avaliação do ambiente de inovação no estado, centrada em entrevistas com empresas e outras organizações relevantes, normalmente associadas ao ambiente tecnológico do Paraná. Mas no momento que eu comecei a atuar neste projeto era tudo feito no Excel. O foco portanto era construir uma plataforma que traduzisse a metodologia para o ambiente da web. Antes de começar qualquer proposta visual me dediquei a estudar a metodologia do SEBRAE Paraná, dando atenção especial as representações gráficas que ele já utilizavam dos dados, a categorização que eles faziam desses dados, e a nomenclatura utilizada. A partir daí fiz uma proposta visual inicial validada com o cliente.
 
-Antes de propor interfaces, estudei o método, suas categorias de dados, a nomenclatura e as representações gráficas já utilizadas. Essa análise orientou uma proposta inicial validada com o cliente. Preservar a lógica conhecida pelos consultores ajudava a conectar o sistema ao trabalho que eles já realizavam.
+Aqueles consultores que eram os usuários primários da plataforma e que estavam familiarizados com a metodologia compreenderam rapidamente a jornada proposta, mas uma dificuldade adicional apareceu no meio do processo. Havia alguma tensão entre o gestor que precisava avaliar o avanço dos projetos, e o consultor que entrevistava as empresas e organizações: esses dois perfis tinham jeitos muito diferentes de interagir com os dados e com os projetos. No final pra sua avisar essa atenção sugeriu uma carga inicial de da que já deixaria os projetos prontos para os consultores interagirem eles não teriam que criar tudo do zero e o gestor ter um ponto de partida estável. Dessa forma, esse não pode ser visto apenas como um projeto de interface mas a experiência vai além e também toca nos processos de trabalho dos usuários.
 
-Os consultores familiarizados com a metodologia compreenderam rapidamente a jornada proposta. Durante o processo, porém, apareceu uma tensão: gestores e consultores tinham formas diferentes de interagir com os projetos e seus dados. Para aproximar essas necessidades, sugeri uma carga inicial de dados que deixaria os projetos preparados para os consultores e daria ao gestor um ponto de partida estável.
-
-A proposta envolvia, portanto, tanto a concepção das interfaces quanto a organização do processo de trabalho. Com a plataforma, os consultores passaram a preencher as avaliações com o manual à mão. Os gestores ganharam acesso ao histórico e aos dados em tempo real e passaram a depender menos dos relatórios. A equipe do SEBRAE destacou a fidelidade ao método.
+Com a plataforma, os consultores passaram a preencher as avaliações com o manual à mão. Os gestores ganharam acesso ao histórico e aos dados em tempo real e passaram a depender menos dos relatórios. A equipe do SEBRAE destacou a fidelidade ao método.

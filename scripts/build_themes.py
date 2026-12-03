@@ -57,7 +57,7 @@ def generate(directory, content):
     art = directory / "art.html"
     intro = render(template("intro.html", f"{layout}-intro.html"),
                    **{k: escape(v) for k, v in content["intro"].items()},
-                   name=name, role=escape(content["role"]), presentation_label=escape(content["labels"]["presentation"]),
+                   name=name, role=escape(content["role"]), projects_label=escape(content["labels"]["projects"]), presentation_label=escape(content["labels"]["presentation"]),
                    art=art.read_text().strip() if art.is_file() else "")
 
     fields = {}
@@ -81,6 +81,8 @@ def generate(directory, content):
         scripts.append('<script src="../../js/header.js" defer></script>')
     if (directory / "menu.js").is_file():
         scripts.append('<script src="menu.js" defer></script>')
+    if (directory / "motion.js").is_file():
+        scripts.append('<script src="motion.js" defer></script>')
     body_attrs = f' class="{escape(config["body_class"])}"' if "body_class" in config else ""
     return render(TEMPLATES / "page.html", name=name, theme=escape(config["title"]),
                   body_attrs=body_attrs, header=header, intro=intro, projects=projects,
@@ -171,12 +173,12 @@ def generate_home(pages, content):
             "scripts": [os.path.relpath(directory / src, ROOT) for src in scripts
                         if (directory / src).resolve() != ROOT / "js/contact.js"],
         })
-        if slug == "atelie":
+        if slug == "padrao":
             fallback = body
         else:
             variants.append(f'<template data-theme id="theme-{escape(slug)}">\n{body}\n</template>')
     if fallback is None:
-        raise ValueError("Tema Ateliê ausente")
+        raise ValueError("Tema Padrão ausente")
     return render(TEMPLATES / "home.html", name=escape(content["name"]), role=escape(content["role"]),
                   description=escape(content["intro"]["description"]), catalog=json.dumps(catalog),
                   fallback=fallback, variants="\n".join(variants)) + "\n"

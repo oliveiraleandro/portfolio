@@ -12,17 +12,21 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="assets/favicon.png">
-  <link id="theme-style" rel="stylesheet">
-  <noscript><link rel="stylesheet" href="themes/atelie/theme.css"></noscript>
+  <link id="theme-style" rel="stylesheet" href="themes/padrao/theme.css">
+  <noscript><link rel="stylesheet" href="themes/padrao/theme.css"></noscript>
   <script>
     const themes = $catalog;
     const url = new URL(location.href);
     const previous = url.searchParams.get("trocar");
     const currentIndex = themes.findIndex(theme => theme.id === previous);
-    const nextIndex = currentIndex >= 0
-      ? (currentIndex + 1) % themes.length
-      : Math.floor(Math.random() * themes.length);
-    const selectedTheme = themes[nextIndex];
+    let savedTheme;
+    try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (_) {}
+    const selectedTheme = currentIndex >= 0
+      ? themes[(currentIndex + 1) % themes.length]
+      : themes.find(theme => theme.id === savedTheme) || themes.find(theme => theme.id === "padrao");
+    if (currentIndex >= 0) {
+      try { localStorage.setItem("portfolio-theme", selectedTheme.id); } catch (_) {}
+    }
     if (currentIndex >= 0) {
       const root = document.documentElement;
       root.classList.add("theme-entering");

@@ -1,0 +1,73 @@
+@import url('./base.css');
+@import url('./header.css');
+
+/* A abertura usa os mesmos tipos, cores e ritmo de leitura dos cases. */
+.site-header.is-scrolled { box-shadow: 0 1px 0 var(--color-border); }
+.theme-switch { margin: 0; }
+.theme-switch button {
+  min-height: 44px; padding: .6rem .875rem; border: 1px solid rgb(25 36 59 / 30%);
+  border-radius: var(--radius-md); background: transparent; color: inherit; cursor: pointer; white-space: nowrap;
+}
+.theme-switch button:hover { background: white; }
+button:focus-visible { outline: 3px solid #075ec9; outline-offset: 5px; }
+.contact-header { margin: 0; white-space: nowrap; }
+.hero { padding-block: clamp(3rem, 7vw, 6rem) 5rem; }
+.eyebrow, .recent-label { font-size: .875rem; color: var(--color-muted); }
+.hero h1 { max-width: 1050px; margin-block: 1.5rem 2rem; font-size: clamp(2.7rem, 5.6vw, 5rem); }
+.hero h1 span { color: #635080; }
+.hero-intro { max-width: 740px; font-size: 1.25rem; line-height: 1.6; }
+.hero .text-link { margin-top: 1.5rem; }
+.project-band { padding-block: 4rem; border-top: 1px solid var(--color-border); }
+.project-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem 4rem; align-items: start; }
+.project-label { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .5rem; }
+.datacare-name { font-size: 1.375rem; font-weight: 600; }
+.project-copy h2 { margin-bottom: 1.5rem; }
+.project-copy p { line-height: 1.65; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.5rem 0; }
+.tags li { font-size: .875rem; padding: .25rem .6rem; background: var(--color-tag-background); border-radius: var(--radius-md); }
+.project-art { position: relative; min-width: 0; border: 8px solid var(--image-frame-color); border-radius: 16px; box-shadow: 0 12px 32px rgb(31 50 78 / 10%); }
+.feature-screen { width: 100%; border-radius: 8px; }
+.project-art-link { position: absolute; inset: 0; border-radius: 8px; }
+.project-art:has(a:focus-visible) { outline: 3px solid #075ec9; outline-offset: 5px; }
+.project-archive { padding-block: 3rem 5rem; }
+.project-archive h2 { margin-bottom: 2rem; }
+.project-archive ul { padding: 0; margin: 0; list-style: none; }
+.project-archive li { border-top: 1px solid var(--color-border); }
+.project-archive li:last-child { border-bottom: 1px solid var(--color-border); }
+.project-archive a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; padding-block: 1.75rem; text-decoration: none; }
+.project-archive strong { font-size: 1.25rem; }
+.project-archive a span { color: var(--color-muted); }
+.project-archive a:hover strong { text-decoration: underline; text-underline-offset: .3em; }
+.portfolio-evolution { padding-bottom: 6rem; }
+.portfolio-evolution .text-link { margin-top: 1.5rem; }
+@media (max-width: 900px) {
+  .site-header { flex-wrap: wrap; }
+  .project-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .project-copy { max-width: 700px; }
+}
+@media (max-width: 680px) {
+  .site-header { position: static; }
+  .header-actions { flex-wrap: wrap; }
+  .hero { padding-block: 2.5rem 3rem; }
+  .hero-intro { font-size: 1.125rem; }
+  .project-band { padding-block: 2.5rem; }
+  .project-archive { padding-block: 2.5rem; }
+  .project-archive a { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+/* Entrada única ao aparecer na tela; sem ocultar conteúdo à espera do script. */
+@keyframes padrao-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enter { animation: padrao-enter 400ms cubic-bezier(.2, .65, .3, 1); }
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-art { transform: translateY(var(--parallax-y, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Inclui a transição compartilhada de troca de tema quando Padrão está ativo. */
+  html.theme-entering, ::view-transition-group(root),
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

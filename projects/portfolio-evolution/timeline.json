@@ -1,6 +1,6 @@
 {
   "start": "c623256ca7cfdb8051e493cb3468a84eb90058d4",
-  "end": "3cd22084172ddf37ca9b2bf8bc2decaac0639f38",
+  "end": "ce876ba76f3d84d1af1e1a87740129ddecb97ee7",
   "capturedOn": "2026-11-14T19:41:21.395Z",
   "browser": "157.0.8103.51",
   "locale": "pt-BR",
@@ -351,6 +351,103 @@
           }
         }
       ]
+    },
+    {
+      "sha": "ce876ba76f3d84d1af1e1a87740129ddecb97ee7",
+      "date": "2026-12-03T09:19:46-03:00",
+      "message": "ajustes",
+      "title": "Novos temas e uma entrada padrão",
+      "description": "Registro dos nove temas ainda ausentes da linha do tempo, capturados na versão de 3 de dezembro de 2026. O tema Padrão aproxima a home da linguagem visual dos cases e passa a abrir a primeira visita.",
+      "kind": "capture",
+      "capturedOn": "2026-12-03",
+      "captureMethod": "Codex browser, JPEG, viewport e página completa; animações de entrada concluídas antes da captura.",
+      "images": {},
+      "themes": [
+        {
+          "slug": "boletim",
+          "title": "Boletim",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-boletim-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-boletim-home-pt-desktop-viewport.jpg"
+          },
+          "showMobile": false
+        },
+        {
+          "slug": "cristal",
+          "title": "Cristal",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-cristal-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-cristal-home-pt-desktop-viewport.jpg"
+          },
+          "showMobile": false
+        },
+        {
+          "slug": "de-bolso",
+          "title": "De bolso",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-de-bolso-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-de-bolso-home-pt-desktop-viewport.jpg"
+          },
+          "showMobile": false
+        },
+        {
+          "slug": "favoritos",
+          "title": "Favoritos",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-favoritos-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-favoritos-home-pt-desktop-viewport.jpg"
+          },
+          "showMobile": false
+        },
+        {
+          "slug": "fichario",
+          "title": "Fichário",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-fichario-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-fichario-home-pt-desktop-viewport.jpg"
+          },
+          "showMobile": false
+        },
+        {
+          "slug": "hipertexto",
+          "title": "Hipertexto",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-hipertexto-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-hipertexto-home-pt-desktop-viewport.jpg"
+          },
+          "showMobile": false
+        },
+        {
+          "slug": "lado-b",
+          "title": "Lado B",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-lado-b-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-lado-b-home-pt-desktop-viewport.jpg"
+          },
+          "showMobile": false
+        },
+        {
+          "slug": "sequencia",
+          "title": "Sequência",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-sequencia-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-sequencia-home-pt-desktop-viewport.jpg"
+          },
+          "showMobile": false
+        },
+        {
+          "slug": "padrao",
+          "title": "Padrão",
+          "images": {
+            "desktop": "2026-12-03-ce876ba-padrao-home-pt-desktop.jpg",
+            "desktopViewport": "2026-12-03-ce876ba-padrao-home-pt-desktop-viewport.jpg",
+            "mobile": "2026-12-03-ce876ba-padrao-home-pt-mobile.jpg",
+            "mobileViewport": "2026-12-03-ce876ba-padrao-home-pt-mobile-viewport.jpg"
+          },
+          "showMobile": true
+        }
+      ]
     }
-  ]
+  ],
+  "updatedOn": "2026-12-03"
 }

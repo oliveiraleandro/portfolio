@@ -27,6 +27,7 @@ visual = {
     "b18b050",
     "7507658",
     "3cd2208",
+    "ce876ba",
 }
 
 
@@ -41,7 +42,9 @@ for entry in data["commits"]:
     if entry["sha"][:7] not in visual:
         continue
     captures = "".join(
-        preview(view, "desktop", "desktop") for view in entry.get("themes", [entry])
+        preview(view, "desktop", "desktop")
+        + (preview(view, "mobile", "celular") if view.get("showMobile") else "")
+        for view in entry.get("themes", [entry])
     )
     items.append(
         f'<li class="evolution-step"><div class="evolution-captures">{captures}</div></li>'

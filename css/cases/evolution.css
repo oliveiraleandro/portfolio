@@ -74,3 +74,6 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Captura mobile preservada na escala de leitura original. */
+.evolution-mobile { width: min(100%, 390px); }

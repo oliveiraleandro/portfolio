@@ -11,22 +11,23 @@
 .theme-switch button:hover { background: white; }
 button:focus-visible { outline: 3px solid #075ec9; outline-offset: 5px; }
 .contact-header { margin: 0; white-space: nowrap; }
-.hero { padding-block: clamp(3rem, 7vw, 6rem) 5rem; }
+.hero { padding-block: clamp(3rem, 5vw, 5rem) 5rem; }
 .eyebrow, .recent-label { font-size: .875rem; color: var(--color-muted); }
 .hero h1 { max-width: 1050px; margin-block: 1.5rem 2rem; font-size: clamp(2.7rem, 5.6vw, 5rem); }
 .hero h1 span { color: #635080; }
 .hero-intro { max-width: 740px; font-size: 1.25rem; line-height: 1.6; }
 .hero .text-link { margin-top: 1.5rem; }
 .project-band { padding-block: 4rem; border-top: 1px solid var(--color-border); }
-.project-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem 4rem; align-items: start; }
+.project-layout { display: grid; gap: 2rem; }
 .project-label { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .5rem; }
 .datacare-name { font-size: 1.375rem; font-weight: 600; }
-.project-copy h2 { margin-bottom: 1.5rem; }
+.project-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.project-copy h2 { max-width: 560px; }
 .project-copy p { line-height: 1.65; }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.5rem 0; }
 .tags li { font-size: .875rem; padding: .25rem .6rem; background: var(--color-tag-background); border-radius: var(--radius-md); }
-.project-art { position: relative; min-width: 0; border: 8px solid var(--image-frame-color); border-radius: 16px; box-shadow: 0 12px 32px rgb(31 50 78 / 10%); }
-.feature-screen { width: 100%; border-radius: 8px; }
+.project-art { position: relative; min-width: 0; border: 1px solid rgb(99 80 128 / 20%); border-radius: 6px; box-shadow: 0 12px 32px rgb(31 50 78 / 6%); background: #faf9fd; }
+.feature-screen { width: 100%; border-radius: 5px; }
 .project-art-link { position: absolute; inset: 0; border-radius: 8px; }
 .project-art:has(a:focus-visible) { outline: 3px solid #075ec9; outline-offset: 5px; }
 .project-archive { padding-block: 3rem 5rem; }
@@ -43,31 +44,115 @@ button:focus-visible { outline: 3px solid #075ec9; outline-offset: 5px; }
 @media (max-width: 900px) {
   .site-header { flex-wrap: wrap; }
   .project-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .project-copy { max-width: 700px; }
+  .project-copy { grid-template-columns: 1fr; gap: 1.5rem; max-width: 700px; }
 }
 @media (max-width: 680px) {
   .site-header { position: static; }
   .header-actions { flex-wrap: wrap; }
-  .hero { padding-block: 2.5rem 3rem; }
+  .hero { padding-block: 3rem 3rem; }
   .hero-intro { font-size: 1.125rem; }
   .project-band { padding-block: 2.5rem; }
   .project-archive { padding-block: 2.5rem; }
   .project-archive a { grid-template-columns: 1fr; gap: .5rem; }
 }
 
-/* Entrada única ao aparecer na tela; sem ocultar conteúdo à espera do script. */
-@keyframes padrao-enter {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* Cada seção abre como uma folha, mantendo o espaço real no documento. */
 @media (prefers-reduced-motion: no-preference) {
-  .motion-enter { animation: padrao-enter 400ms cubic-bezier(.2, .65, .3, 1); }
+  .paper-sheet {
+    position: relative;
+    transform-origin: 50% 0;
+    transform: perspective(1100px) rotateX(var(--fold-angle, 0deg)) rotateY(var(--fold-twist, 0deg));
+  }
+  .paper-folding { will-change: transform; }
+  .paper-sheet::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgb(32 24 42 / 70%), transparent 12%, transparent 85%, rgb(32 24 42 / 20%)),
+      linear-gradient(90deg, transparent 47%, rgb(255 255 255 / 55%) 49.8%, rgb(48 37 57 / 35%) 50%, transparent 54%);
+    opacity: var(--fold-shade, 0);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 75%), 0 24px 35px -22px rgb(32 24 42 / 60%);
+  }
+  .paper-sheet:focus-within { transform: none; }
+  .paper-sheet:focus-within::after { opacity: 0; }
 }
-@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-art { transform: translateY(var(--parallax-y, 0px)); }
+@media print {
+  .paper-sheet { transform: none; }
+  .paper-sheet::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   /* Inclui a transição compartilhada de troca de tema quando Padrão está ativo. */
   html.theme-entering, ::view-transition-group(root),
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Percurso único: a geometria acompanha as posições reais do conteúdo. */
+.home > .wrap { position: relative; isolation: isolate; }
+.hero-bottom { display: block; }
+.hero .eyebrow, .project-label, .project-archive h2 { position: relative; }
+.page-journey { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; color: #635080; z-index: -1; }
+.journey-path { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+.journey-markers circle { fill: var(--color-background); stroke: #635080; stroke-width: 1.5; }
+.journey-markers .journey-stop, .journey-markers rect { fill: #635080; }
+/* Sem script, um fio discreto ainda liga as seções. */
+.home > .wrap:not(.journey-ready)::before {
+  content: ""; position: absolute; z-index: -1; top: 32px; bottom: 64px;
+  left: calc(max(0px, (100% - 1280px) / 2) + var(--page-gutter) - 26px);
+  width: 1px; background: rgb(99 80 128 / 30%);
+}
+.project-band { border-top-color: transparent; }
+.project-board {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(200px, 1fr);
+  gap: 2.5rem; align-items: center; margin-top: 1rem; padding: 2.5rem;
+  border: 1px solid rgb(99 80 128 / 16%); border-radius: 4px;
+  background-color: #efede5;
+  background-image: radial-gradient(rgb(99 80 128 / 18%) .65px, transparent .65px);
+  background-size: 16px 16px;
+}
+.board-note { position: relative; color: #635080; font-size: 1rem; line-height: 1.5; }
+.board-note p { background: #efede5; padding-block: .5rem; }
+.note-rule { display: block; position: relative; width: 44px; height: 1px; background: currentColor; margin-bottom: .5rem; }
+.note-rule::before { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: currentColor; left: 0; top: -2px; }
+.experiment-board { grid-template-columns: minmax(0, 1.65fr) minmax(180px, 1fr); padding-inline: 4rem; }
+.experiment-board .board-image { max-width: 620px; }
+.experiment-board .board-note { max-width: 230px; }
+@media (max-width: 900px) {
+  .project-board { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1.5rem; }
+  .board-note { max-width: 560px; }
+  .experiment-board .board-image { max-width: 100%; }
+}
+@media (max-width: 680px) {
+  :root { --page-gutter: 2rem; }
+  .home > .wrap:not(.journey-ready)::before { left: 12px; }
+  .journey-path { stroke-width: 1.25; }
+  .hero { padding-bottom: 2rem; }
+  .portfolio-evolution { padding-bottom: 6rem; }
+  .project-copy { gap: 1.25rem; }
+  .project-board { margin-top: .5rem; padding: .75rem; gap: 1rem; }
+  .board-note { font-size: .9375rem; padding: .5rem; }
+  .note-rule { width: 32px; }
+  .experiment-board .board-note { max-width: none; }
+}
+
+/* Prancheta editorial: interface inteira e legenda no mesmo plano da página. */
+.datacare-board { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 3.5rem; border: 0; background: none; }
+.datacare-board .project-art { box-shadow: none; transform: none; }
+.datacare-board .board-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 2rem; max-width: none; padding: 0; color: var(--color-text); }
+.board-caption-title { font-family: "Orelega One", serif; font-weight: 400; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.2; }
+.datacare-board .board-note p { padding: 0 0 0 2rem; border-left: 1px solid #635080; background: none; }
+@media (max-width: 680px) {
+  .datacare-board { gap: 2.5rem; }
+  .datacare-board .board-note { grid-template-columns: 1fr; gap: .75rem; }
+  .datacare-board .board-note p { padding: 0; border: 0; }
+}
+
+/* Intervalos fora das folhas: deixam cada transformação aparecer isoladamente. */
+.home > .wrap > section + section { margin-top: clamp(5rem, 16vh, 12rem); }
+/* Permite levar o topo da última prancha até 14% da tela, concluindo sua abertura. */
+.home > .wrap { padding-bottom: max(6rem, calc(86vh - var(--last-board-height, 0px) - 6rem)); }
+@media (max-width: 680px) {
+  .home > .wrap > section + section { margin-top: clamp(3rem, 10vh, 6rem); }
+}
+@media print {
+  .home > .wrap { padding-bottom: 0; }
+  .home > .wrap > section + section { margin-top: 2rem; }
 }

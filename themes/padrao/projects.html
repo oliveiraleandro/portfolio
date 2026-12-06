@@ -1,11 +1,23 @@
 <section class="project-band datacare" aria-labelledby="destaque">
   <div class="container project-layout">
     <div class="project-label"><span class="recent-label">$latest</span><span class="datacare-name">$featured_name</span></div>
-    <div class="project-copy"><h2 id="destaque">$featured_title</h2><p>$featured_description</p>
-      <ul class="tags">$tag_items</ul>
-      <a class="text-link" href="$featured_url">Ver case completo</a>
+    <div class="project-copy">
+      <h2 id="destaque">$featured_title</h2>
+      <div class="project-summary"><p>$featured_description</p>
+        <ul class="tags">$tag_items</ul>
+        <a class="text-link" href="$featured_url">Ver case completo</a>
+      </div>
     </div>
-    <figure class="project-art art-sebrae"><img class="feature-screen" src="$featured_image" alt="$featured_alt" loading="lazy"><a class="project-art-link" href="$featured_url" aria-label="$featured_name"></a></figure>
+    <figure class="project-board datacare-board">
+      <div class="board-image project-art">
+        <img class="feature-screen" src="$featured_image" alt="$featured_alt" loading="lazy">
+        <a class="project-art-link" href="$featured_url" aria-label="$featured_name"></a>
+      </div>
+      <figcaption class="board-note">
+        <strong class="board-caption-title">$board_caption_title</strong>
+        <p>$board_caption_description</p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 <section class="project-archive container" aria-labelledby="anteriores">
@@ -15,9 +27,14 @@
 <section class="project-band portfolio-evolution" aria-labelledby="experimento">
   <div class="container project-layout">
     <div class="project-label">$experiment_name</div>
-    <div class="project-copy"><h2 id="experimento">$experiment_title</h2><p>$experiment_description</p>
-      <a class="text-link" href="$experiment_url">Conhecer o experimento</a>
+    <div class="project-copy"><h2 id="experimento">$experiment_title</h2>
+      <div class="project-summary"><p>$experiment_description</p>
+        <a class="text-link" href="$experiment_url">Conhecer o experimento</a>
+      </div>
     </div>
-    <figure class="project-art art-sebrae"><img class="feature-screen" src="$experiment_image" alt="$experiment_alt" loading="lazy"><a class="project-art-link" href="$experiment_url" aria-label="$experiment_name"></a></figure>
+    <figure class="project-board experiment-board">
+      <div class="board-image project-art"><img class="feature-screen" src="$experiment_image" alt="$experiment_alt" loading="lazy"><a class="project-art-link" href="$experiment_url" aria-label="$experiment_name"></a></div>
+      <figcaption class="board-note"><span class="note-rule" aria-hidden="true"></span><p>$experiment_alt</p></figcaption>
+    </figure>
   </div>
 </section>

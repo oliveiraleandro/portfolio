@@ -48,5 +48,11 @@ if __name__ == "__main__":
     for page in (ROOT / "projects").glob("*/index.html"):
         check_page(page, ROOT / "css/cases")
     for config in (ROOT / "themes").glob("*/theme.json"):
-        check_page(config.with_name("index.html"), config.parent)
+        page = config.with_name("index.html")
+        if config.parent.name != "padrao":
+            expected = '<meta http-equiv="refresh" content="0;url=../../index.html">'
+            if expected not in page.read_text():
+                raise SystemExit(f"Tema desativado sem redirecionamento: {page.relative_to(ROOT)}")
+            continue
+        check_page(page, config.parent)
     print("CSS dos temas e dos cases isolado.")

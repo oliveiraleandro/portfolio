@@ -19,7 +19,7 @@ class ContentTests(unittest.TestCase):
         for path, rendered in build_site.generate_outputs().items():
             self.assertEqual(path.read_text(), rendered, str(path))
 
-    def test_editorial_change_reaches_all_home_themes_and_case(self):
+    def test_editorial_change_reaches_active_home_and_case(self):
         cases = copy.deepcopy(self.cases)
         case = cases['datacare']
         case['name'] = 'Datacare & pesquisa'
@@ -34,7 +34,7 @@ class ContentTests(unittest.TestCase):
         self.assertIn('<p class="case-lead">Abertura revisada.</p>', page)
         self.assertIn('Nova legenda.', page)
         for path, html in outputs.items():
-            if path == ROOT / 'index.html' or path.parent.parent == ROOT / 'themes':
+            if path in (ROOT / 'index.html', ROOT / 'themes/padrao/index.html'):
                 self.assertIn('Datacare &amp; pesquisa', html)
                 self.assertIn('Resumo com &lt;texto&gt; &amp; &quot;aspas&quot;.', html)
 

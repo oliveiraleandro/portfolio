@@ -15,7 +15,9 @@
     "projects": "Projetos",
     "archive": "Projetos anteriores",
     "latest": "Projeto mais recente",
-    "presentation": "Apresentação"
+    "presentation": "Apresentação",
+    "board_caption_title": "Do dado ao fluxo de trabalho",
+    "board_caption_description": "Uma solução no-code para configurar fluxos de validação e tratamento de dados, simplificando o trabalho diário dos usuários sem exigir programação."
   },
   "featured": "datacare",
   "archive": [

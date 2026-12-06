@@ -81,9 +81,9 @@ python3 scripts/build_site.py
 python3 -m http.server 8000
 ```
 
-A primeira visita usa o tema **Padrão**, baseado na linguagem visual dos cases. O botão “Trocar tema” percorre os temas e salva a escolha no navegador; recarregar ou voltar à home não faz um novo sorteio. Se o armazenamento estiver indisponível, a entrada volta ao Padrão. Sem JavaScript, a home também usa o Padrão.
+O tema **Padrão** é o único disponível. O botão de troca foi removido e preferências antigas do navegador não alteram a home. As rotas dos outros temas redirecionam para a home, inclusive sem JavaScript; suas fontes ficam preservadas no repositório.
 
-Abra `http://localhost:8000/`. Confira a home, use “Trocar tema” e abra o case editado. Confira também em largura de celular. Depois de editar novamente, execute o gerador outra vez e atualize o navegador. Não há atualização automática ao salvar.
+Abra `http://localhost:8000/`. Confira a home e abra o case editado. Confira também em largura de celular. Depois de editar novamente, execute o gerador outra vez e atualize o navegador. Não há atualização automática ao salvar.
 
 Para conferir sem alterar arquivos:
 

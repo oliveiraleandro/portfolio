@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gera as prévias locais dos temas. Passe --check para verificar sem gravar."""
 import argparse
+from hashlib import sha256
 from html import escape
 import re
 from html.parser import HTMLParser
@@ -45,10 +46,7 @@ def generate(directory, content):
 
     name = escape(content["name"])
     menu = content["menu"]
-    switch_label = escape(menu["switch_theme"])
-    switch_theme = (f'<form class="theme-switch" action="../../index.html" method="get">'
-                    f'<button type="submit" name="trocar" value="{escape(directory.name)}">'
-                    f'{switch_label}</button></form>')
+    switch_theme = ""
     header_template = "documento-header.html" if layout == "documento" else "header.html"
     header = render(template("header.html", header_template), name=name, role=escape(content["role"]),
                     projects_label=escape(content["labels"]["projects"]), contact_label=escape(menu["contact"]),
@@ -73,6 +71,8 @@ def generate(directory, content):
     labels = content["labels"]
     projects = render(template("projects.html", f"{layout}-projects.html"), **fields,
                       projects_label=escape(labels["projects"]), archive_label=escape(labels["archive"]),
+                      board_caption_title=escape(labels["board_caption_title"]),
+                      board_caption_description=escape(labels["board_caption_description"]),
                       latest=escape(labels["latest"]), cards="\n".join(cards),
                       tag_items="".join(f"<li>{escape(tag)}</li>" for tag in content["featured"]["tags"]),
                       tags=" · ".join(escape(tag) for tag in content["featured"]["tags"]))
@@ -82,7 +82,8 @@ def generate(directory, content):
     if (directory / "menu.js").is_file():
         scripts.append('<script src="menu.js" defer></script>')
     if (directory / "motion.js").is_file():
-        scripts.append('<script src="motion.js" defer></script>')
+        version = sha256((directory / "motion.js").read_bytes()).hexdigest()[:12]
+        scripts.append(f'<script src="motion.js?v={version}" defer></script>')
     body_attrs = f' class="{escape(config["body_class"])}"' if "body_class" in config else ""
     return render(TEMPLATES / "page.html", name=name, theme=escape(config["title"]),
                   body_attrs=body_attrs, header=header, intro=intro, projects=projects,
@@ -125,7 +126,7 @@ def validate(page, html, content):
     projects = [content["featured"], *content["archive"], content["experiment"]]
     intro = content["intro"]
     required = [intro["description"], " ".join(intro[key] for key in ("before", "emphasis", "after")),
-                *content["menu"].values(), *content["featured"]["tags"]]
+                content["menu"]["contact"], *content["featured"]["tags"]]
     for project in projects:
         required.extend([project["name"], project["description"]])
         if "title" in project:
@@ -180,7 +181,8 @@ def generate_home(pages, content):
     if fallback is None:
         raise ValueError("Tema Padrão ausente")
     return render(TEMPLATES / "home.html", name=escape(content["name"]), role=escape(content["role"]),
-                  description=escape(content["intro"]["description"]), catalog=json.dumps(catalog),
+                  description=escape(content["intro"]["description"]),
+                  scripts="\n  ".join(f'<script src="{escape(src)}" defer></script>' for src in catalog[0]["scripts"]),
                   fallback=fallback, variants="\n".join(variants)) + "\n"
 
 
@@ -205,8 +207,11 @@ def build_outputs(content):
         page = config.parent / "index.html"
         outputs[page] = generate(config.parent, content)
         validate(page, outputs[page], content)
-    count = len(outputs)
-    outputs[ROOT / "index.html"] = generate_home(outputs, content)
+    active = THEMES / "padrao/index.html"
+    outputs[ROOT / "index.html"] = generate_home({active: outputs[active]}, content)
+    for page in list(outputs):
+        if page.parent.parent == THEMES and page != active:
+            outputs[page] = render(TEMPLATES / "disabled-theme.html") + "\n"
     return outputs
 
 

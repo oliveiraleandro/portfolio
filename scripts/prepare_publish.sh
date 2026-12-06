@@ -16,6 +16,10 @@ tar --exclude='.DS_Store' --exclude='*.md' --exclude='timeline.json' \
 for config in themes/*/theme.json; do
   directory=${config%/theme.json}
   mkdir -p "dist/$directory"
+  cp "$directory/index.html" "dist/$directory/"
+  if [ "$directory" != "themes/padrao" ]; then
+    continue
+  fi
   for asset in "$directory"/*; do
     case "$asset" in
       *.html|*.json|*.md) continue ;;

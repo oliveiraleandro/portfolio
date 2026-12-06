@@ -113,6 +113,7 @@ def load_home(cases=None):
             raise ValueError(f'themes/content.json: case desconhecido: {slug}')
         case = cases[slug]
         return {**case['card'], 'name': case['name'], 'tags': case['tags'],
+                'annotation': case.get('captions', {}).get('caption_1', case['card'].get('alt', case['card']['description'])),
                 'path': f'projects/{slug}/index.html'}
     slugs = [home['featured'], *home['archive'], home['experiment']]
     if len(slugs) != len(set(slugs)):

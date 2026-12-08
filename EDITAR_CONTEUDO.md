@@ -81,7 +81,7 @@ python3 scripts/build_site.py
 python3 -m http.server 8000
 ```
 
-O tema **Padrão** é o único disponível. O botão de troca foi removido e preferências antigas do navegador não alteram a home. As rotas dos outros temas redirecionam para a home, inclusive sem JavaScript; suas fontes ficam preservadas no repositório.
+O tema **Padrão** é a colagem animada e o único disponível. Em `themes/content.json`, `collage.projects` define as imagens e os cases (todos devem estar na seleção da home); `collage.linkedin` define o contato e `collage.personal` contém os links públicos do GitHub. Os títulos vêm do campo `name` de cada case. O layout está em `themes/padrao/collage.html`, o estilo em `theme.css` e a retícula em `motion.js`. As animações respeitam movimento reduzido e podem ser pausadas na própria home. O botão de troca foi removido e preferências antigas do navegador não alteram a home. As rotas dos outros temas redirecionam para a home, inclusive sem JavaScript; suas fontes ficam preservadas no repositório.
 
 Abra `http://localhost:8000/`. Confira a home e abra o case editado. Confira também em largura de celular. Depois de editar novamente, execute o gerador outra vez e atualize o navegador. Não há atualização automática ao salvar.
 

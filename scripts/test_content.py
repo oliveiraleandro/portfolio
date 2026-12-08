@@ -36,7 +36,8 @@ class ContentTests(unittest.TestCase):
         for path, html in outputs.items():
             if path in (ROOT / 'index.html', ROOT / 'themes/padrao/index.html'):
                 self.assertIn('Datacare &amp; pesquisa', html)
-                self.assertIn('Resumo com &lt;texto&gt; &amp; &quot;aspas&quot;.', html)
+                self.assertIn('Ver case Datacare &amp; pesquisa', html)
+                self.assertIn('projects/datacare/index.html', html)
 
     def test_missing_image_and_cross_page_anchor_fail(self):
         page = ROOT / 'projects/datacare/index.html'

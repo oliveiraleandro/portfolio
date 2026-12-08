@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Gerado por scripts/build_site.py. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>$name — Portfólio</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="motion.js?v=$version" defer></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#inicio">Pular para os cases</a>
+  <main id="inicio" class="portfolio-collage">
+    <div class="case-stage" aria-label="Cases selecionados">
+      $cards
+      <header class="signature">
+        <h1>$name<span aria-hidden="true">.</span></h1>
+        <a href="$linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </header>
+    </div>
+    <footer class="personal-projects" aria-labelledby="personal-title">
+      <h2 id="personal-title">Projetos pessoais</h2>
+      $personal
+    </footer>
+    <div class="wave-field" aria-hidden="true"><canvas id="halftone"></canvas></div>
+    <button class="motion-toggle" type="button" aria-pressed="false" hidden>Pausar movimento</button>
+  </main>
+</body>
+</html>

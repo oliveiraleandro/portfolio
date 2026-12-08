@@ -8,7 +8,7 @@
     "description": "Investigo como profissionais trabalham, como as informações circulam e como as decisões são tomadas. A partir desse conhecimento, projeto sistemas digitais que organizam dados, simplificam operações e ampliam a autonomia das pessoas."
   },
   "menu": {
-    "contact": "WhatsApp",
+    "contact": "LinkedIn",
     "switch_theme": "Trocar tema"
   },
   "labels": {
@@ -25,5 +25,44 @@
     "cervello",
     "sebrae"
   ],
-  "experiment": "portfolio-evolution"
+  "experiment": "portfolio-evolution",
+  "collage": {
+    "linkedin": "https://www.linkedin.com/in/leandro123456789/",
+    "projects": [
+      {
+        "case": "datacare",
+        "image": "projects/datacare/images/modo-escuro.png",
+        "alt": "Profiler do Datacare em modos claro e escuro."
+      },
+      {
+        "case": "iconatus",
+        "image": "projects/iconatus/images/home v2.png",
+        "alt": "Página de busca de imóveis da Iconatus."
+      },
+      {
+        "case": "cervello",
+        "image": "projects/cervello/images/modo-claro.png",
+        "alt": "Painel de indicadores e gráficos do Cervello."
+      },
+      {
+        "case": "sebrae",
+        "image": "projects/sebrae/images/Frame 2116.png",
+        "alt": "Gráficos de radar dos ecossistemas de inovação SEBRAE."
+      }
+    ],
+    "personal": [
+      {
+        "label": "Skill de auditoria visual",
+        "url": "https://github.com/oliveiraleandro/auditoria_design"
+      },
+      {
+        "label": "Portfólio e sua evolução",
+        "url": "https://github.com/oliveiraleandro/portfolio"
+      },
+      {
+        "label": "Gerador de paleta para visualização de dados",
+        "url": "https://github.com/oliveiraleandro/percepta"
+      }
+    ]
+  }
 }

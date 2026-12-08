@@ -36,6 +36,8 @@ def project_fields(project, directory):
 
 def generate(directory, content):
     config = read_json(directory / "theme.json")
+    if directory.name == "padrao":
+        return generate_collage(directory, content)
     layout = config["layout"]
     if layout not in ("desktop", "editorial", "documento"):
         raise ValueError(f"Layout desconhecido em {directory}: {layout}")
@@ -90,6 +92,30 @@ def generate(directory, content):
                   script="\n  ".join(scripts)) + "\n"
 
 
+def generate_collage(directory, content):
+    """Render the author’s collage from editable content, preserving case sources."""
+    settings = content['collage']
+    cases = {Path(p['path']).parent.name: p for p in [content['featured'], *content['archive']]}
+    cards = []
+    for item in settings['projects']:
+        if item['case'] not in cases:
+            raise ValueError('Case da colagem fora da seleção da home: ' + item['case'])
+        project = {**cases[item['case']], 'image': item['image'], 'alt': item['alt']}
+        fields = project_fields(project, directory)
+        cards.append(render(directory / 'collage-card.html', slug=escape(item['case']), **fields))
+    if len(settings['projects']) != len(cases) or set(cases) != {item['case'] for item in settings['projects']}:
+        raise ValueError('A colagem deve representar todos os cases selecionados.')
+    def external(url):
+        if urlsplit(url).scheme != 'https' or not urlsplit(url).netloc:
+            raise ValueError('URL externa inválida: ' + url)
+        return escape(url, quote=True)
+    personal = ''.join(f'<a href="{external(item["url"])}" target="_blank" rel="noopener noreferrer">{escape(item["label"])}</a>' for item in settings['personal'])
+    version = sha256((directory / 'motion.js').read_bytes()).hexdigest()[:12]
+    return render(directory / 'collage.html', name=escape(content['name']),
+                  role=escape(content['role']), linkedin=external(settings['linkedin']),
+                  cards='\n'.join(cards), personal=personal, version=version) + '\n'
+
+
 class References(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -119,10 +145,18 @@ def validate(page, html, content):
     refs.feed(html)
     for ref in refs.paths:
         url = urlsplit(ref)
+        if url.scheme or url.netloc:
+            continue
         if url.path and not (page.parent / unquote(url.path)).is_file():
             raise ValueError(f"{page}: arquivo ausente: {ref}")
         if not url.path and url.fragment and url.fragment not in refs.ids:
             raise ValueError(f"{page}: âncora ausente: {ref}")
+    if page.parent.name == 'padrao':
+        expected = {str((ROOT / item['path']).resolve()) for item in [content['featured'], *content['archive']]}
+        actual = {str((page.parent / unquote(urlsplit(ref).path)).resolve()) for ref in refs.case_links if not urlsplit(ref).scheme}
+        if actual != expected:
+            raise ValueError('Os links da colagem divergem dos cases selecionados.')
+        return
     projects = [content["featured"], *content["archive"], content["experiment"]]
     intro = content["intro"]
     required = [intro["description"], " ".join(intro[key] for key in ("before", "emphasis", "after")),
@@ -153,7 +187,7 @@ def generate_home(pages, content):
         # Rebase every local source, preserving responsive width/density descriptors.
         def from_root(match):
             attr, value = match.groups()
-            if value.startswith("#"):
+            if value.startswith("#") or urlsplit(value).scheme or urlsplit(value).netloc:
                 return match.group(0)
             if attr == "srcset":
                 candidates = []

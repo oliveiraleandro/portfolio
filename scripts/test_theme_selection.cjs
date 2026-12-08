@@ -3,7 +3,7 @@ const {readFileSync, readdirSync, existsSync} = require('node:fs');
 const assert = require('node:assert/strict');
 const home = readFileSync('index.html', 'utf8');
 assert.match(home, /data-theme="padrao"/);
-assert.match(home, /href="themes\/padrao\/theme.css"/);
+assert.match(home, /href="themes\/padrao\/theme.css\?v=[a-f0-9]{12}"/);
 assert.match(home, /src="themes\/padrao\/motion.js\?v=/);
 assert.doesNotMatch(home, /portfolio-theme|localStorage|selectedTheme|data-theme id=|name="trocar"|Trocar tema/);
 const active = readFileSync('themes/padrao/index.html', 'utf8');

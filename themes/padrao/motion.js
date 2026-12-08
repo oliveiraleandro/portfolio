@@ -2,6 +2,8 @@
 (() => {
   const canvas = document.getElementById('halftone');
   if (!canvas) return;
+  // Um CSS antigo no cache não deve transformar o canvas em conteúdo sem limite.
+  if (getComputedStyle(canvas.parentElement).position !== 'absolute') return;
   const context = canvas.getContext('2d');
   if (!context) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,7 +56,7 @@
   toggle.addEventListener('click', () => { paused = !paused; sync(); });
   reduced.addEventListener('change', () => { paused = reduced.matches; sync(); });
   document.addEventListener('visibilitychange', sync);
-  new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(resize).observe(canvas.parentElement);
   canvas.parentElement.classList.add('is-ready');
   resize(); sync();
 })();

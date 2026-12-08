@@ -113,7 +113,8 @@ def generate_collage(directory, content):
     version = sha256((directory / 'motion.js').read_bytes()).hexdigest()[:12]
     return render(directory / 'collage.html', name=escape(content['name']),
                   role=escape(content['role']), linkedin=external(settings['linkedin']),
-                  cards='\n'.join(cards), personal=personal, version=version) + '\n'
+                  cards='\n'.join(cards), personal=personal, version=version,
+                  style_version=sha256((directory / 'theme.css').read_bytes()).hexdigest()[:12]) + '\n'
 
 
 class References(HTMLParser):
@@ -214,7 +215,7 @@ def generate_home(pages, content):
             variants.append(f'<template data-theme id="theme-{escape(slug)}">\n{body}\n</template>')
     if fallback is None:
         raise ValueError("Tema Padrão ausente")
-    return render(TEMPLATES / "home.html", name=escape(content["name"]), role=escape(content["role"]),
+    return render(TEMPLATES / "home.html", style_version=sha256((THEMES / "padrao/theme.css").read_bytes()).hexdigest()[:12], name=escape(content["name"]), role=escape(content["role"]),
                   description=escape(content["intro"]["description"]),
                   scripts="\n  ".join(f'<script src="{escape(src)}" defer></script>' for src in catalog[0]["scripts"]),
                   fallback=fallback, variants="\n".join(variants)) + "\n"

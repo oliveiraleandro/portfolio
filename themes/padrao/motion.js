@@ -11,7 +11,7 @@
   let paused = reduced.matches, frame = 0, last = 0, elapsed = 0, width = 0, height = 0;
   function draw() {
     context.clearRect(0, 0, width, height);
-    context.fillStyle = '#20201e';
+    context.fillStyle = '#1551A4';
     // A malha se curva como uma superfície; pontos separados evitam massas pretas.
     const columns = Math.ceil(width / (width < 700 ? 15 : 18));
     const rows = Math.ceil(height / 13);

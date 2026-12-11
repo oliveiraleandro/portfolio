@@ -38,8 +38,8 @@ def preview(entry, device, label):
 
 
 items = []
-for entry in data["commits"]:
-    if entry["sha"][:7] not in visual:
+for entry in data["commits"] + data.get("snapshots", []):
+    if entry.get("id") is None and entry["sha"][:7] not in visual:
         continue
     captures = "".join(
         preview(view, "desktop", "desktop")

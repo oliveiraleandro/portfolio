@@ -449,5 +449,26 @@
       ]
     }
   ],
-  "updatedOn": "2026-12-03"
+  "updatedOn": "2026-12-11",
+  "snapshots": [
+    {
+      "id": "2026-12-11-colagem-azul",
+      "date": "2026-12-11",
+      "source": "working-tree",
+      "baseCommit": "edbcb5b15d4c56f94cf9cd0be5025e6a66dfacbd",
+      "kind": "capture",
+      "title": "Colagem em azul e retícula",
+      "description": "A home reúne os cases em uma colagem sobre fundo claro, com imagens tingidas de azul pelo modo screen e uma retícula ondulada. A linguagem visual se aproxima de uma impressão em mimeógrafo.",
+      "capturedOn": "2026-12-11",
+      "captureMethod": "Chromium via Playwright; WebP de página completa e viewport, em desktop e celular, com movimento reduzido.",
+      "browser": "158.0.8127.109",
+      "images": {
+        "desktop": "2026-12-11-colagem-azul-home-pt-desktop.webp",
+        "desktopViewport": "2026-12-11-colagem-azul-home-pt-desktop-viewport.webp",
+        "mobile": "2026-12-11-colagem-azul-home-pt-mobile.webp",
+        "mobileViewport": "2026-12-11-colagem-azul-home-pt-mobile-viewport.webp"
+      },
+      "showMobile": true
+    }
+  ]
 }

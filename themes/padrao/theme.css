@@ -1,68 +1,227 @@
+@font-face {
+  font-family: "Orelega One";
+  src: url("OrelegaOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* A colagem é o tema padrão. Fontes e capturas históricas permanecem intactas. */
 * { box-sizing: border-box; }
-:root { color-scheme: light; --paper: #fafaf2; --ink: #1551A4; }
+:root { color-scheme: light; --paper: #fafaf2; --paper-grain: .055; --ink: #1551A4; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, sans-serif; }
 a { color: inherit; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 3px solid #1551A4; outline-offset: 6px; }
 .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 30; padding: 1rem; background: var(--paper); }
 .skip-link:focus { top: 1rem; }
-.portfolio-collage { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; padding-bottom: 170px; }
-.case-stage { position: relative; width: min(100%, 1600px); aspect-ratio: 1440 / 740; margin: 0 auto; z-index: 2; }
-.case-image { position: absolute; display: block; isolation: isolate; background: #fff; text-decoration: none; box-shadow: 0 5px 12px rgb(21 81 164 / .13); animation: drift 17s ease-in-out infinite alternate; }
-.case-image img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-.case-image::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #1551A4; mix-blend-mode: screen; pointer-events: none; }
-.case-datacare { left: 4.5%; top: 16%; width: 49.5%; height: 48%; --dx: 4px; --dy: -6px; }
-.case-datacare img { object-position: center top; }
-.case-iconatus { left: 12.8%; top: 64.3%; width: 52.3%; height: 23.4%; z-index: 2; --dx: -4px; --dy: 5px; animation-delay: -4s; }
-.case-iconatus img { object-position: center top; }
-.case-cervello { left: 62.7%; top: 28.1%; width: 27.8%; aspect-ratio: 1; z-index: 3; --dx: 3px; --dy: 5px; animation-delay: -7s; }
-.case-sebrae { left: 49.7%; top: 8.6%; width: 44.7%; height: 21.1%; z-index: 1; overflow: hidden; --dx: -4px; --dy: -4px; animation-delay: -10s; }
-.case-sebrae img { height: auto; position: absolute; bottom: -15%; }
-.case-title { position: absolute; z-index: 2; inset: auto 0 0; padding: 30px 24px 16px; color: white; font-size: clamp(19px, 1.5vw, 24px); font-weight: 600; background: linear-gradient(rgb(21 81 164 / 0), rgb(21 81 164 / .52)); text-shadow: 0 1px 5px rgb(21 81 164 / .3); opacity: 0; transition: opacity .25s; }
-.case-title span { float: right; }
-.case-image:hover, .case-image:focus-visible { z-index: 5; animation-play-state: paused; }
-.case-image:hover .case-title, .case-image:focus-visible .case-title { opacity: 1; }
-.signature { position: absolute; left: 56.5%; top: 34%; z-index: 6; display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 13px; }
-.signature h1 { margin: 0; writing-mode: vertical-rl; font-family: Georgia, serif; font-size: clamp(20px, 2vw, 30px); line-height: 1.1; }
-.signature a { writing-mode: vertical-rl; color: var(--ink); font-size: clamp(18px, 1.65vw, 25px); }
-.personal-projects { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px 24px; width: fit-content; max-width: calc(100% - 48px); margin: 20px auto 0; padding: 32px; background: var(--paper); font-size: 14px; }
+.personal-projects { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px 24px; width: fit-content; max-width: calc(100% - 48px); margin: 20px auto 0; padding: 32px; background: var(--paper); box-shadow: 0 0 32px 18px var(--paper); font-size: 14px; }
 .personal-projects h2 { margin: 0; font-size: inherit; white-space: nowrap; }
 .personal-projects a { line-height: 1.5; }
-.wave-field { position: absolute; inset: auto 0 0; height: 39%; z-index: 0; pointer-events: none; background: radial-gradient(circle, #1551A4 1px, transparent 2px) 0 100% / 18px 18px; mask-image: linear-gradient(transparent, #000 60%); }
-.wave-field.is-ready { background: none; mask-image: none; }
+.wave-field { position: absolute; inset: auto 0 0; height: 95%; z-index: 0; pointer-events: none; background: radial-gradient(circle, #1551A4 1px, transparent 2px) 0 100% / 18px 18px; mask-image: linear-gradient(transparent, #000 60%); }
+.wave-field.is-ready {
+  background: none;
+  mask-image: radial-gradient(ellipse 54% 65% at 50% 40%, transparent 25%, #0003 57%, #000 100%);
+}
 #halftone { width: 100%; height: 100%; display: block; }
-.motion-toggle { position: absolute; right: 20px; bottom: 20px; z-index: 4; padding: 9px 13px; border: 1px solid #bdbab0; border-radius: 0; background: var(--paper); color: var(--ink); font: 12px Arial, sans-serif; cursor: pointer; }
-@keyframes drift { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
-.motion-paused .case-image { animation-play-state: paused; }
-@media (max-width: 700px) {
-  .portfolio-collage { padding: 0 20px 150px; }
-  .case-stage { display: flex; flex-direction: column; gap: 26px; aspect-ratio: auto; padding-top: 125px; }
-  .signature { left: 0; top: 28px; flex-direction: column; gap: 8px; }
-  .signature h1, .signature a { writing-mode: horizontal-tb; }
-  .signature h1 { font-size: 28px; }
-  .signature a { font-size: 18px; }
-  .case-image { position: relative; left: auto; top: auto; width: 94%; height: auto; aspect-ratio: auto; animation: none; }
-  .case-datacare { align-self: flex-start; aspect-ratio: 1.8; }
-  .case-iconatus { align-self: flex-end; aspect-ratio: 2.4; }
-  .case-cervello { width: 77%; align-self: flex-start; }
-  .case-sebrae { align-self: flex-end; aspect-ratio: 2.5; }
-  .case-title { opacity: 1; padding: 30px 16px 14px; font-size: 22px; }
-  .personal-projects { max-width: 100%; margin-top: 40px; padding: 24px; align-items: flex-start; flex-direction: column; gap: 16px; }
-  .wave-field { height: 320px; }
+.motion-toggle { position: absolute; right: 20px; bottom: 20px; z-index: 1; padding: 9px 13px; border: 1px solid #bdbab0; border-radius: 0; background: var(--paper); color: var(--ink); font: 12px Arial, sans-serif; cursor: pointer; }
+.portfolio-collage { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; padding-bottom: 105px; }
+/* A textura fica entre o papel marfim e a retícula animada. */
+.portfolio-collage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("paper.svg") repeat;
+  opacity: var(--paper-grain);
 }
-@media (hover: none) { .case-title { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .case-image { animation: none; } .case-title { transition: none; } }
-@media print { .case-image { animation: none; } .case-title { opacity: 1; } .motion-toggle, .wave-field { display: none; } }
-/* Ajustes ópticos após revisão em 1440 px e 390 px. */
-.signature h1 { font-size: clamp(18px, 1.65vw, 26px); }
-@media (max-width: 700px) {
-  .signature h1 { font-size: 28px; }
-  .case-image { overflow: hidden; }
-  .case-image img { position: absolute; inset: 0; height: 100%; }
-  .case-cervello { aspect-ratio: 1; }
-  .case-sebrae img { inset: auto 0 -15%; height: auto; }
+.case-stage {
+  position: relative;
+  width: min(100%, 1480px);
+  height: clamp(660px, 86svh, 960px);
+  margin: auto;
+  z-index: 2;
+  perspective: 1250px;
+}
+.signature {
+  position: absolute;
+  top: 48%; left: 51%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: nowrap;
+  z-index: 1;
+}
+.signature h1 { position: relative; margin: 0 0 10px; font: normal clamp(48px, 5.5vw, 88px)/1 "Orelega One", Georgia, serif; letter-spacing: -.045em; }
+.signature-name { position: relative; text-shadow: 0 1px 2px var(--paper); }
+.portrait {
+  position: absolute;
+  right: .12em;
+  bottom: 43%;
+  width: min(1.24em, 9.3svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: peek 5s ease-in-out infinite alternate;
+  transition: transform .4s cubic-bezier(.2,.75,.25,1), box-shadow .3s;
+}
+.portrait img {
+  display: block;
+  width: 113%;
+  height: auto;
+  transform: translate(-8%, -6%);
+}
+@keyframes peek {
+  from { translate: -.09em 0; }
+  to { translate: .08em 0; }
+}
+.signature h1:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.signature:has(h1:is(:hover,:focus-visible,:active)) { z-index: 3; }
+.case-stage:has(h1:is(:hover,:focus-visible,:active))::after { opacity: .14; }
+.signature h1:is(:hover,:focus-visible,:active) .portrait {
+  animation-play-state: paused;
+  transform: translateY(calc(-25% - .1em)) scale(1.16);
+  box-shadow: 0 0 24px 6px #eff9ffbb;
+}
+.motion-paused .portrait { animation-play-state: paused; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .portrait { animation: none; transition: none; }
+}
+.signature a { font-size: 17px; }
+.controls { position: absolute; bottom: 0; inset-inline: 0; width: fit-content; max-width: 100%; margin: auto; text-align: center; font-size: 14px; background: var(--paper); box-shadow: 0 0 14px 10px var(--paper); }
+.case-image {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--size);
+  text-decoration: none;
+  transform: translate(-50%, -50%) translate3d(var(--pan-x,0px), var(--pan-y,0px), var(--z))
+    rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) rotateZ(var(--roll));
+  transition: transform .55s cubic-bezier(.18,.78,.22,1);
+}
+/* Três planos, com a validação em primeiro plano. */
+.case-datacare { --x: 18%; --y: 32%; --size: min(23%, 35svh, 350px); --z: 90px; --roll: -6deg; --travel: 26; }
+.case-iconatus { --x: 64%; --y: 19%; --size: min(37%, 55svh, 540px); --z: 0px; --roll: 4deg; --travel: 16; }
+.case-cervello { --x: 35%; --y: 77%; --size: min(30%, 41svh, 390px); --z: -110px; --roll: 4deg; --travel: 8; }
+.case-sebrae { --x: 82%; --y: 64%; --size: min(20%, 29svh, 290px); --z: 0px; --roll: -5deg; --travel: 16; }
+.fragment {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #cad4e2, 0 15px 32px -8px #153a7038;
+}
+.floating-piece {
+  display: block;
+  position: relative;
+  animation: drift 6s ease-in-out infinite alternate;
+}
+.case-datacare .fragment { border-radius: 7% / 9%; }
+.case-iconatus .floating-piece { animation-delay: -4s; }
+.case-cervello .floating-piece { animation-delay: -2s; }
+.case-sebrae .floating-piece { animation-delay: -5s; }
+.fragment img { position: absolute; width: var(--width); top: var(--top); left: var(--left); pointer-events: none; }
+.case-title { display: block; margin-top: 13px; text-shadow: 0 0 4px var(--paper), 0 0 6px var(--paper); font-weight: bold; font-size: 15px; }
+.case-title span { float: right; }
+.case-image:is(:hover,:focus-visible,:active) { z-index: 3; transform: translate(-50%, -50%) translate3d(var(--pull-x,0px),var(--pull-y,0px),var(--z)) scale(1.055); }
+.case-image:is(:hover,:focus-visible) .floating-piece { animation-play-state: paused; }
+/* A anotação acompanha a flutuação e fica atrás do recorte. */
+.case-summary {
+  position: absolute;
+  bottom: 100%;
+  left: 6%;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  opacity: .42;
+  transform: translateY(46%);
+  transition: transform .34s cubic-bezier(.22,.68,.24,1), opacity .24s;
+}
+@media (hover: hover) and (min-width: 701px) {
+  .floating-piece::before {
+    content: "";
+    position: absolute;
+    inset: -28px -14px -6px;
+  }
+}
+.case-image:is(:hover,:focus-visible,:active) .case-summary {
+  transform: translateY(-10px);
+  opacity: 1;
+}
+@media (max-width: 1050px), (hover: none) {
+  .case-summary {
+    left: 0;
+    width: 100%;
+    white-space: normal;
+    text-wrap: balance;
+    font-size: 11px;
+    transform: translateY(-6px);
+    opacity: .85;
+  }
+}
+.motion-paused .case-summary { transition: none; }
+/* O véu fica abaixo do card ativo e não intercepta o ponteiro. */
+.case-stage::after {
+  content: "";
+  position: absolute;
+  inset: -100vh -100vw;
+  z-index: 2;
+  pointer-events: none;
+  background: #103a78;
+  opacity: 0;
+  transition: opacity .22s ease-out;
+}
+.fragment { transition: box-shadow .22s, filter .22s; }
+.case-stage:has(.case-image:is(:focus-visible,:active))::after { opacity: .14; }
+.case-image:is(:focus-visible,:active) .fragment,
+.case-image:has(.floating-piece:hover) .fragment {
+  filter: brightness(1.045);
+  box-shadow: 0 0 36px 10px #eff9ffbb, 0 20px 46px -12px #153a7045;
+}
+@media (hover: hover) {
+  .case-stage:has(.floating-piece:hover)::after { opacity: .14; }
+}
+.assembling .case-stage::after { animation: dim .75s both; }
+@keyframes dim {
+  0%, 32% { opacity: .14; }
+  100% { opacity: 0; }
+}
+@keyframes drift { from { translate: 0 -6px; } to { translate: 0 6px; } }
+.motion-paused .floating-piece { animation-play-state: paused; }
+.motion-paused .case-image { transition: none; transform: translate(-50%, -50%) rotateZ(var(--roll)); }
+.assembly { position: fixed; pointer-events: none; z-index: 20; perspective: 1300px; }
+.assembly img { position: absolute; width: 100%; inset: 0; }
+.assembling .portfolio-collage { pointer-events: none; }
+.assembling .floating-piece { animation-play-state: paused; }
+.assembling .case-image:not(.departing) {
+  transform: translate(-50%, -50%) translateZ(-280px) rotateZ(var(--roll));
+  opacity: 0;
+  transition: opacity .32s, transform .54s ease-out;
+}
+.assembling :is(.signature,.controls,.personal-projects,.wave-field,.motion-toggle) { opacity: 0; transition: opacity .24s; }
+.returning .portfolio-collage { animation: reveal .65s ease-out both; }
+@keyframes reveal { 0%, 30% { opacity: 0; } to { opacity: 1; } }
+.departing { visibility: hidden; }
+@media (min-width: 701px) and (max-width: 1050px) {
+  .case-datacare { --x: 21%; --y: 24%; --size: 22%; }
+  .case-sebrae { --y: 72%; }
+  .signature h1 { font-size: 5.6vw; }
 }
 @media (max-width: 700px) {
-  .case-sebrae { aspect-ratio: 823 / 465; }
-  .case-sebrae img { inset: 0; height: 100%; }
+  .case-stage { height: clamp(540px, 80svh, 790px); }
+  .signature { left: 50%; top: 49%; }
+  .signature h1 { font-size: min(10vw, 48px); }
+  .case-image { --z: 0px; --size: 40%; }
+  .case-image:is(:hover,:focus-visible) { transform: translate(-50%, -50%); }
+  .case-datacare { --x: 25%; --y: 23%; --size: min(39%, 25svh); }
+  .case-iconatus { --x: 74%; --y: 19%; --size: 43%; }
+  .case-cervello { --x: 26%; --y: 78%; --size: min(41%, 33svh); }
+  .case-sebrae { --x: 75%; --y: 73%; --size: min(40%, 24svh); }
+  .case-title { font-size: 13px; }
+  .personal-projects { margin-top: 0; padding: 22px 12px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .controls { font-size: 12px; padding: 0 16px; }
+}
+@media (hover: none) { .controls { display: none; } }
+@media (prefers-reduced-motion: reduce), print {
+  .floating-piece { animation: none; }
+  .case-image, .case-summary, .fragment, .case-stage::after { transition: none; }
 }

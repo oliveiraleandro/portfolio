@@ -20,32 +20,32 @@
     "board_caption_description": "Uma solução no-code para configurar fluxos de validação e tratamento de dados, simplificando o trabalho diário dos usuários sem exigir programação."
   },
   "featured": "datacare",
-  "archive": [
-    "iconatus",
-    "cervello",
-    "sebrae"
-  ],
+  "archive": ["iconatus", "cervello", "sebrae"],
   "experiment": "portfolio-evolution",
   "collage": {
     "linkedin": "https://www.linkedin.com/in/leandro123456789/",
     "projects": [
       {
         "case": "datacare",
-        "image": "projects/datacare/images/modo-escuro.png",
-        "alt": "Profiler do Datacare em modos claro e escuro."
+        "crop": [1366, 668, 230, 191, 338, 254],
+        "image": "projects/datacare/images/pipeline.png",
+        "alt": "Validação de dados no fluxo do Datacare."
       },
       {
         "case": "iconatus",
+        "crop": [1280, 1054, 0, 74, 1280, 382],
         "image": "projects/iconatus/images/home v2.png",
         "alt": "Página de busca de imóveis da Iconatus."
       },
       {
         "case": "cervello",
-        "image": "projects/cervello/images/modo-claro.png",
-        "alt": "Painel de indicadores e gráficos do Cervello."
+        "crop": [1210, 553, 47, 280, 497, 264],
+        "image": "projects/cervello/images/cervello.png",
+        "alt": "Resumo de chamado no Cervello."
       },
       {
         "case": "sebrae",
+        "crop": [823, 464, 90, 0, 305, 219],
         "image": "projects/sebrae/images/Frame 2116.png",
         "alt": "Gráficos de radar dos ecossistemas de inovação SEBRAE."
       }
@@ -57,7 +57,7 @@
       },
       {
         "label": "Portfólio e sua evolução",
-        "url": "https://github.com/oliveiraleandro/portfolio"
+        "url": "https://oliveiraleandro.github.io/portfolio/projects/portfolio-evolution/index.html"
       },
       {
         "label": "Gerador de paleta para visualização de dados",

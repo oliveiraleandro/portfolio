@@ -7,6 +7,7 @@ tags = ["Product Design", "Design System", "Visualização de dados"]
 next = "iconatus"
 
 [card]
+summary = "Validar e tratar dados sem programar"
 title = "Conhecimento em dados, mais acessível para quem trabalha com eles"
 description = "Projetei uma plataforma de qualidade de dados, reunindo diagnóstico, ferramentas de tratamento e pipelines para apoiar o trabalho dos analistas."
 image = "projects/datacare/images/pipeline.png"

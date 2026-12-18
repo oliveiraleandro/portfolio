@@ -7,6 +7,7 @@ tags = ["Sistemas B2B", "Arquitetura de informação", "Design responsivo", "Vis
 next = "sebrae"
 
 [card]
+summary = "Buscar imóveis no celular e no computador"
 description = "Plataforma imobiliária para corretores"
 image = "assets/home/iconatus-480.webp"
 

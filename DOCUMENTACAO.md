@@ -21,7 +21,7 @@ As referências orientam a direção de arte, sem exigir reprodução pixel a pi
 | `projects/*/images/` | Screenshots originais dos projetos |
 | `projects/*/logo.*` | Logos fornecidos |
 | `projects/common/icons/` | Ícones de princípios e WhatsApp |
-| `css/` | Estilos dos projetos em `css/cases/`. Cada tema guarda seu CSS em `themes/<tema>/` |
+| `css/` | Estilos dos projetos em `css/cases/`. A home usa `themes/padrao/theme.css` |
 | `js/contact.js` | Contato WhatsApp com obfuscação |
 | `js/language.js` | Preserva a âncora ao trocar de idioma |
 | `en/index.html` e `en/projects/*/index.html` | Cinco versões inglesas geradas |
@@ -35,7 +35,7 @@ As referências orientam a direção de arte, sem exigir reprodução pixel a pi
 
 ## Conteúdo editorial
 
-Os seis cases são gerados a partir de `projects/*/content.md` e dos layouts em `templates/cases/`. `python3 scripts/build_site.py` gera os cases, os temas e a home, verificando campos obrigatórios, imagens, links e âncoras antes de escrever. `--check` verifica sem gravar. Os cards da home usam os dados dos cases; `themes/content.json` mantém a apresentação e a ordem. Veja [EDITAR_CONTEUDO.md](EDITAR_CONTEUDO.md). Os HTMLs são saídas geradas, nunca a fonte editorial. O inglês permanece suspenso.
+Os seis cases são gerados a partir de `projects/*/content.md` e dos layouts em `templates/cases/`. `python3 scripts/build_site.py` gera os cases, a home e os redirecionamentos, verificando campos obrigatórios, imagens, links e âncoras antes de escrever. `--check` verifica sem gravar. Os cards da home usam os dados dos cases; `themes/content.json` mantém a apresentação e a ordem. Veja [EDITAR_CONTEUDO.md](EDITAR_CONTEUDO.md). Os HTMLs são saídas geradas, nunca a fonte editorial. O inglês permanece suspenso.
 
 Ao atualizar um case, revisar também título, descrição, metadados Open Graph e resumo na home, quando afetados. Preservar figuras relevantes, textos alternativos e legendas. Não inventar resultados ou apresentar números mostrados nas interfaces como métricas de impacto do trabalho.
 
@@ -51,12 +51,12 @@ As páginas incluem `lang`, links alternativos e metadados Open Graph de idioma.
 
 ## Organização dos estilos
 
-A home carrega a folha do tema sorteado. As folhas de Ateliê ficam em `themes/atelie/`. As páginas de projeto carregam folhas de `css/cases/`. Cada área tem seu próprio `base.css` com reset, variáveis, tipografia, containers e controles, além de `header.css` e `footer.css`. As media queries ficam junto do componente.
+A home usa os arquivos de `themes/padrao/`. As páginas de projeto carregam as folhas de `css/cases/`. As rotas dos temas antigos redirecionam para a home sem carregar estilos ou scripts próprios.
 
 | Arquivo | Responsabilidade |
 | --- | --- |
-| `themes/atelie/hero.css` | Abertura da home |
-| `themes/atelie/projects.css` | Vitrine e lista de projetos da home |
+| `themes/padrao/theme.css` | Composição da home, tipografia, textura e interação dos cards |
+| `themes/padrao/motion.js` | Retícula, navegação e transições para os cases |
 | `css/cases/article.css` | Abertura, seções, figuras, galerias e navegação dos cases |
 | `css/cases/datacare.css` | Ajustes específicos do case Datacare |
 | `css/cases/evolution.css` | Timeline e título do case Evolução do Portfólio |

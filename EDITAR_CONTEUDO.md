@@ -81,7 +81,7 @@ python3 scripts/build_site.py
 python3 -m http.server 8000
 ```
 
-O tema **Padrão** é a colagem animada e o único disponível. Em `themes/content.json`, `collage.projects` define as imagens e os cases (todos devem estar na seleção da home); `collage.linkedin` define o contato e `collage.personal` contém os links públicos do GitHub. Os títulos vêm do campo `name` de cada case. O layout está em `themes/padrao/collage.html`, o estilo em `theme.css` e a retícula em `motion.js`. As animações respeitam movimento reduzido e podem ser pausadas na própria home. O botão de troca foi removido e preferências antigas do navegador não alteram a home. As rotas dos outros temas redirecionam para a home, inclusive sem JavaScript; suas fontes ficam preservadas no repositório.
+O tema **Padrão** é a colagem animada e o único disponível. Em `themes/content.json`, `collage.projects` define as imagens e os cases (todos devem estar na seleção da home); `collage.linkedin` define o contato e `collage.personal` contém os links dos projetos pessoais. Os títulos vêm do campo `name` de cada case. O layout está em `themes/padrao/collage.html`, o estilo em `theme.css` e as interações em `motion.js`. As animações respeitam movimento reduzido e podem ser pausadas na própria home. O botão de troca foi removido e preferências antigas do navegador não alteram a home. As rotas dos outros temas redirecionam para a home, inclusive sem JavaScript. Os layouts anteriores ficam no histórico do Git.
 
 Abra `http://localhost:8000/`. Confira a home e abra o case editado. Confira também em largura de celular. Depois de editar novamente, execute o gerador outra vez e atualize o navegador. Não há atualização automática ao salvar.
 
@@ -118,3 +118,12 @@ python3 scripts/test_locales.py
 ## PDF de apresentação
 
 O PDF em `output/pdf/portfolio-leandro-oliveira.pdf` é independente da manutenção do site. Não o atualize nem altere `tmp/pdfs/build_portfolio.py` sem pedido explícito do autor. A atualização de 30/11/2026 foi uma exceção aceita. Consulte também `AGENTS.md` para as exclusões de escopo.
+
+
+### Recortes flutuantes
+
+O campo `summary` da seção `[card]` no Markdown de cada projeto da colagem contém a frase curta que aparece acima do recorte. Em telas de toque, a frase fica visível sem precisar tocar.
+
+Cada item de `collage.projects` usa a mesma imagem da figura `interface-cover` em `templates/cases/<case>.html`. A figura fica acima do texto. Ao trocar a imagem, mantenha a legenda e o texto alternativo correspondentes em `projects/<case>/content.md`.
+
+O campo `crop` contém seis valores em pixels, na ordem largura e altura da imagem original, posição horizontal e vertical do canto superior esquerdo do recorte, largura e altura do recorte. Por exemplo, `[1366, 668, 230, 191, 338, 254]` mostra o bloco de validação do Datacare. Depois de gerar o site, execute `python3 scripts/test_content.py` para conferir se as aberturas correspondem aos recortes.

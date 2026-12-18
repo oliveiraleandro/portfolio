@@ -74,6 +74,7 @@ def main():
             raise ValueError('Execute python3 scripts/build_site.py. Páginas desatualizadas: ' +
                              ', '.join(str(p.relative_to(ROOT)) for p in stale))
         for path in stale:
+            path.parent.mkdir(exist_ok=True)
             path.write_text(outputs[path], encoding='utf-8')
         print(f'{len(outputs)} páginas verificadas; {len(stale)} atualizadas. Conteúdo, imagens e links válidos.')
     except (ValueError, KeyError, TypeError, FileNotFoundError) as error:

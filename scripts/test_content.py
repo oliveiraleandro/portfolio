@@ -1,5 +1,6 @@
 """Regression checks for editorial changes, validation and read-only checking."""
 import copy
+from urllib.parse import quote
 from pathlib import Path
 import sys
 import tempfile
@@ -18,6 +19,20 @@ class ContentTests(unittest.TestCase):
     def test_generated_pages_match_repository(self):
         for path, rendered in build_site.generate_outputs().items():
             self.assertEqual(path.read_text(), rendered, str(path))
+
+    def test_floating_fragments_match_case_openings(self):
+        outputs = build_site.generate_outputs()
+        for item in load_home(self.cases)['collage']['projects']:
+            with self.subTest(case=item['case']):
+                folder = ROOT / 'projects' / item['case']
+                page = outputs[folder / 'index.html']
+                image = (ROOT / item['image']).relative_to(folder)
+                src = f'src="{quote(str(image))}"'
+                opening = page.split('class="case-hero', 1)[0]
+                self.assertIn(src, opening.split('interface-cover')[-1])
+                self.assertEqual(page.count(src), 1)
+                width, height = item['crop'][:2]
+                self.assertIn(f'width="{width}" height="{height}"', opening)
 
     def test_editorial_change_reaches_active_home_and_case(self):
         cases = copy.deepcopy(self.cases)

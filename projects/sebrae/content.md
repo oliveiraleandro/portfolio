@@ -7,6 +7,7 @@ tags = ["Product Design", "Sistemas B2B", "Visualização de dados"]
 next = "sinapse"
 
 [card]
+summary = "Avaliar ecossistemas de inovação"
 description = "Avaliação de ecossistemas de inovação"
 image = "assets/home/sebrae-480.webp"
 

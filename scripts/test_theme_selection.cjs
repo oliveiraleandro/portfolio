@@ -10,12 +10,12 @@ const active = readFileSync('themes/padrao/index.html', 'utf8');
 assert.doesNotMatch(active, /name="trocar"|Trocar tema/);
 let redirects = 0;
 for (const theme of readdirSync('themes')) {
-  if (theme === 'padrao' || !existsSync(`themes/${theme}/theme.json`)) continue;
+  if (theme === 'padrao' || !existsSync(`themes/${theme}/index.html`)) continue;
   const page = readFileSync(`themes/${theme}/index.html`, 'utf8');
   assert.match(page, /http-equiv="refresh" content="0;url=\.\.\/\.\.\/index.html"/);
   assert.doesNotMatch(page, /theme.css|name="trocar"/);
   assert(!home.includes(`themes/${theme}/`));
   redirects++;
 }
-assert(redirects > 0);
+assert.equal(redirects, 14);
 console.log(`Tema Padrão exclusivo; botão e seleção removidos; ${redirects} rotas antigas redirecionadas: OK.`);

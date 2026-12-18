@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$page_title — $site_name</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png?v=orelega">
   <meta name="description" content="$description">
   <meta property="og:title" content="$page_title — $site_name">
   <meta property="og:description" content="$description">
@@ -22,14 +22,18 @@
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header container">
-  <a href="../../" class="identity"><span>$site_name</span><span class="role">$site_role</span></a>
+  <a href="../../index.html?voltar=iconatus" class="identity"><span>$site_name</span><span class="role">$site_role</span></a>
   <div class="header-actions">
-    <a class="text-link home-link" href="../../"><span aria-hidden="true">←</span> Página inicial</a>
+    <a class="text-link home-link" href="../../index.html?voltar=iconatus"><span aria-hidden="true">←</span> Página inicial</a>
   </div>
 </header>
 <main id="conteudo">
   <article class="case iconatus">
-    <header class="case-hero container">
+<figure class="case-figure interface-cover">
+  <a class="figure-image-link" href="images/home%20v2.png" target="_blank" rel="noopener"><img src="images/home%20v2.png" alt="$alt_3" width="1280" height="1054" fetchpriority="high" decoding="sync"></a>
+  <figcaption>$caption_2 <a href="images/home%20v2.png" target="_blank" rel="noopener">Abrir imagem completa</a></figcaption>
+</figure>
+<header class="case-hero container">
       <img class="case-logo" src="logo.svg" alt="$alt_1" width="267" height="99" decoding="async">
 <p class="eyebrow">$eyebrow</p>
       <h1>$title</h1>
@@ -44,10 +48,6 @@ $body
 <figure class="case-figure case-opening">
   <a class="figure-image-link" href="images/imoveis%20-%20precificacao%20v2.png" target="_blank" rel="noopener"><img src="images/imoveis%20-%20precificacao%20v2.png" alt="$alt_2" width="1280" height="1148" loading="lazy" decoding="async"></a>
   <figcaption>$caption_1 <a href="images/imoveis%20-%20precificacao%20v2.png" target="_blank" rel="noopener">Abrir imagem completa</a></figcaption>
-</figure>
-<figure class="case-figure">
-  <a class="figure-image-link" href="images/home%20v2.png" target="_blank" rel="noopener"><img src="images/home%20v2.png" alt="$alt_3" width="1280" height="1054" loading="lazy" decoding="async"></a>
-  <figcaption>$caption_2 <a href="images/home%20v2.png" target="_blank" rel="noopener">Abrir imagem completa</a></figcaption>
 </figure>
 <div class="case-phone-pair">
 <figure class="case-figure case-figure-mobile">

@@ -242,3 +242,26 @@
 @media (max-width: 680px) {
   .gallery-comparison { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* A mesma composição que encerra a navegação espacial na home. */
+.case > .interface-cover {
+    width: fit-content;
+    max-width: 90vw;
+    margin: 0 auto;
+}
+.case > .interface-cover .figure-image-link {
+    width: fit-content;
+    border: 0;
+    border-radius: 8px;
+    margin: auto;
+    box-shadow: 0 10px 36px #19243b12;
+}
+.case > .interface-cover img {
+    width: auto;
+    max-width: min(90vw, 1160px);
+    max-height: 64svh;
+}
+.case > .interface-cover figcaption {
+    max-width: min(90vw, var(--reading-width));
+    margin-top: 1rem;
+}

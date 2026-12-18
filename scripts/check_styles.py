@@ -1,6 +1,7 @@
 """Confere as folhas vinculadas e os imports locais de cada tema e case."""
 from html.parser import HTMLParser
 from pathlib import Path
+from build_themes import LEGACY_ROUTES
 import re
 from urllib.parse import unquote, urlsplit
 
@@ -47,12 +48,11 @@ def check_page(page, allowed):
 if __name__ == "__main__":
     for page in (ROOT / "projects").glob("*/index.html"):
         check_page(page, ROOT / "css/cases")
-    for config in (ROOT / "themes").glob("*/theme.json"):
-        page = config.with_name("index.html")
-        if config.parent.name != "padrao":
-            expected = '<meta http-equiv="refresh" content="0;url=../../index.html">'
-            if expected not in page.read_text():
-                raise SystemExit(f"Tema desativado sem redirecionamento: {page.relative_to(ROOT)}")
-            continue
-        check_page(page, config.parent)
+    active = ROOT / "themes/padrao"
+    check_page(active / "index.html", active)
+    for slug in LEGACY_ROUTES:
+        page = ROOT / "themes" / slug / "index.html"
+        expected = '<meta http-equiv="refresh" content="0;url=../../index.html">'
+        if expected not in page.read_text():
+            raise SystemExit(f"Tema desativado sem redirecionamento: {page.relative_to(ROOT)}")
     print("CSS dos temas e dos cases isolado.")

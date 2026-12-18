@@ -7,6 +7,7 @@ tags = ["Design System", "Enterprise UX", "HTML e CSS"]
 next = "iconatus"
 
 [card]
+summary = "Acompanhar chamados de suporte"
 description = "Gestão de chamados de suporte"
 image = "assets/home/cervello-480.webp"
 

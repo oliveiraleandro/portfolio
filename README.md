@@ -16,7 +16,7 @@ Portfólio de concepção e arquitetura funcional de sistemas digitais com home 
 
 ## Ferramentas utilizadas
 
-- HTML5, CSS3 e JavaScript puro, sem frameworks. Um gerador Python monta os cases e os temas da home a partir dos arquivos de conteúdo; a hospedagem serve os HTMLs prontos.
+- HTML5, CSS3 e JavaScript puro, sem frameworks. Um gerador Python monta os cases e a home a partir dos arquivos de conteúdo; a hospedagem serve os HTMLs prontos.
 - OpenAI Codex (aplicativo desktop), com assistência do modelo de IA **GPT-6** nesta sessão de desenvolvimento.
 - Navegador integrado do Codex para revisão visual e verificações de responsividade.
 - Python 3.11+ para geração, servidor local e verificações; não é necessário no site publicado.
@@ -55,7 +55,7 @@ Consulte [DOCUMENTACAO.md](DOCUMENTACAO.md) para estrutura, conteúdo, decisões
 `bash scripts/prepare_publish.sh` prepara `dist/` copiando os HTMLs prontos,
 CSS, JavaScript e imagens de `assets/`, `public/`, `projects/` e dos temas.
 Antes da cópia, gera e verifica todas as páginas com `python3 scripts/build_site.py` e `--check`. Erros de conteúdo, imagens ou links interrompem a preparação.
-A cada carregamento, a home sorteia um tema. Consulte [a manutenção dos temas](themes/README.md) para editar ou incluir uma apresentação.
+A home usa o tema Padrão. As rotas dos temas antigos redirecionam para a home. Consulte [a manutenção da home](themes/README.md).
 A pasta é recriada a cada execução e não é versionada.
 
 Capturas de revisão continuam em `review-screenshots/`; referências, documentação,

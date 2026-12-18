@@ -12,20 +12,16 @@ mkdir dist
 tar --exclude='.DS_Store' --exclude='*.md' --exclude='timeline.json' \
   -cf - index.html .nojekyll css js assets public projects | tar -xf - -C dist
 
-# Ship only the CSS, scripts and artwork used by the generated homepage.
-for config in themes/*/theme.json; do
-  directory=${config%/theme.json}
-  mkdir -p "dist/$directory"
-  cp "$directory/index.html" "dist/$directory/"
-  if [ "$directory" != "themes/padrao" ]; then
-    continue
-  fi
-  for asset in "$directory"/*; do
-    case "$asset" in
-      *.html|*.json|*.md) continue ;;
-    esac
-    cp -R "$asset" "dist/$directory/"
-  done
+# Os temas antigos publicam apenas o redirecionamento.
+for page in themes/*/index.html; do
+  mkdir -p "dist/${page%/*}"
+  cp "$page" "dist/$page"
+done
+for asset in themes/padrao/*; do
+  case "$asset" in
+    *.html|*.json|*.md) continue ;;
+  esac
+  cp -R "$asset" dist/themes/padrao/
 done
 
 echo "Static publication prepared in dist/"

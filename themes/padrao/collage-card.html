@@ -1,4 +1,7 @@
-<a class="case-image case-$slug" href="$url" aria-label="Ver case $name">
-  <img src="$image" alt="$alt" decoding="async">
+<a data-project="$slug" class="case-image case-$slug" style="$crop" href="$url" aria-label="Ver case $name" aria-describedby="summary-$slug">
+  <span class="floating-piece">
+    <span class="case-summary" id="summary-$slug">$summary</span>
+    <span class="fragment"><img src="$image" alt="$alt" decoding="sync"></span>
+  </span>
   <span class="case-title">$name <span aria-hidden="true">↗</span></span>
 </a>

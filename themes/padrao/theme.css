@@ -55,7 +55,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1551A4; outline-offs
 .portrait {
   position: absolute;
   right: .12em;
-  bottom: 43%;
+  bottom: 35%;
   width: min(1.24em, 9.3svh);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -78,7 +78,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1551A4; outline-offs
 .case-stage:has(h1:is(:hover,:focus-visible,:active))::after { opacity: .14; }
 .signature h1:is(:hover,:focus-visible,:active) .portrait {
   animation-play-state: paused;
-  transform: translateY(calc(-25% - .1em)) scale(1.16);
+  transform: translateY(-24%) scale(1.16);
   box-shadow: 0 0 24px 6px #eff9ffbb;
 }
 .motion-paused .portrait { animation-play-state: paused; transition: none; }
@@ -97,10 +97,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1551A4; outline-offs
   transition: transform .55s cubic-bezier(.18,.78,.22,1);
 }
 /* Três planos, com a validação em primeiro plano. */
-.case-datacare { --x: 18%; --y: 32%; --size: min(23%, 35svh, 350px); --z: 90px; --roll: -6deg; --travel: 26; }
-.case-iconatus { --x: 64%; --y: 19%; --size: min(37%, 55svh, 540px); --z: 0px; --roll: 4deg; --travel: 16; }
-.case-cervello { --x: 35%; --y: 77%; --size: min(30%, 41svh, 390px); --z: -110px; --roll: 4deg; --travel: 8; }
-.case-sebrae { --x: 82%; --y: 64%; --size: min(20%, 29svh, 290px); --z: 0px; --roll: -5deg; --travel: 16; }
+.case-datacare { --x: 18%; --y: 27%; --size: min(20%, 29svh, 290px); --z: 90px; --roll: -6deg; --travel: 26; }
+.case-iconatus { --x: 49%; --y: 18%; --size: min(30%, 48svh, 460px); --z: 0px; --roll: 4deg; --travel: 16; }
+.case-cervello { --x: 17%; --y: 72%; --size: min(26%, 39svh, 390px); --z: -110px; --roll: 4deg; --travel: 8; }
+.case-sebrae { --x: 83%; --y: 70%; --size: min(20%, 29svh, 290px); --z: 0px; --roll: -5deg; --travel: 16; }
+.case-percepta { --x: 82%; --y: 25%; --size: min(26%, 42svh, 400px); --z: 0px; --roll: -4deg; --travel: 16; }
+.case-muse-interaction { --x: 49%; --y: 78%; --size: min(28%, 44svh, 420px); --z: 45px; --roll: -3deg; --travel: 22; }
 .fragment {
   position: relative;
   display: block;
@@ -170,6 +172,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1551A4; outline-offs
   opacity: 0;
   transition: opacity .22s ease-out;
 }
+.case-percepta { --x: 82%; --y: 25%; --size: min(26%, 42svh, 400px); --z: 0px; --roll: -4deg; --travel: 16; }
+.case-muse-interaction { --x: 49%; --y: 78%; --size: min(28%, 44svh, 420px); --z: 45px; --roll: -3deg; --travel: 22; }
 .fragment { transition: box-shadow .22s, filter .22s; }
 .case-stage:has(.case-image:is(:focus-visible,:active))::after { opacity: .14; }
 .case-image:is(:focus-visible,:active) .fragment,
@@ -207,15 +211,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1551A4; outline-offs
   .signature h1 { font-size: 5.6vw; }
 }
 @media (max-width: 700px) {
-  .case-stage { height: clamp(540px, 80svh, 790px); }
-  .signature { left: 50%; top: 49%; }
+  .case-stage { height: clamp(760px, 165vw, 1020px); }
+  .signature { left: 50%; top: 36%; }
   .signature h1 { font-size: min(10vw, 48px); }
   .case-image { --z: 0px; --size: 40%; }
   .case-image:is(:hover,:focus-visible) { transform: translate(-50%, -50%); }
-  .case-datacare { --x: 25%; --y: 23%; --size: min(39%, 25svh); }
-  .case-iconatus { --x: 74%; --y: 19%; --size: 43%; }
-  .case-cervello { --x: 26%; --y: 78%; --size: min(41%, 33svh); }
-  .case-sebrae { --x: 75%; --y: 73%; --size: min(40%, 24svh); }
+  .case-datacare { --x: 25%; --y: 17%; --size: min(39%, 25svh); }
+  .case-iconatus { --x: 74%; --y: 16%; --size: 43%; }
+  .case-cervello { --x: 74%; --y: 56%; --size: min(41%, 33svh); }
+  .case-sebrae { --x: 75%; --y: 81%; --size: min(40%, 24svh); }
+  .case-percepta { --x: 25%; --y: 54%; --size: 42%; }
+  .case-muse-interaction { --x: 25%; --y: 81%; --size: 43%; }
   .case-title { font-size: 13px; }
   .personal-projects { margin-top: 0; padding: 22px 12px; flex-direction: column; align-items: flex-start; gap: 12px; }
   .controls { font-size: 12px; padding: 0 16px; }

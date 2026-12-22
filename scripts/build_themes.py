@@ -30,7 +30,7 @@ def project_fields(project, directory):
     fields = {k: escape(v) for k, v in project.items() if isinstance(v, str)}
     for key, field in (("path", "url"), ("image", "image")):
         target = ROOT / project[key]
-        if not target.is_file():
+        if key == "image" and not target.is_file():
             raise ValueError(f"Arquivo ausente: {target}")
         fields[field] = quote(os.path.relpath(target, directory))
     return fields
@@ -88,14 +88,15 @@ class References(HTMLParser):
             self.case_links.append(attrs["href"])
 
 
-def validate(page, html, content):
+def validate(page, html, content, generated):
     refs = References()
     refs.feed(html)
     for ref in refs.paths:
         url = urlsplit(ref)
         if url.scheme or url.netloc:
             continue
-        if url.path and not (page.parent / unquote(url.path)).is_file():
+        target = (page.parent / unquote(url.path)).resolve()
+        if url.path and target not in generated and not target.is_file():
             raise ValueError(f"{page}: arquivo ausente: {ref}")
         if not url.path and url.fragment and url.fragment not in refs.ids:
             raise ValueError(f"{page}: âncora ausente: {ref}")
@@ -141,10 +142,10 @@ def main():
     print(f"{count} rotas de temas verificadas. {len(stale)} páginas atualizadas.")
 
 
-def build_outputs(content):
+def build_outputs(content, generated=()):
     active = THEMES / "padrao/index.html"
     preview = generate_collage(active.parent, content)
-    validate(active, preview, content)
+    validate(active, preview, content, generated)
     outputs = {active: preview, ROOT / "index.html": generate_home(preview, content)}
     redirect = render(TEMPLATES / "disabled-theme.html") + "\n"
     for slug in LEGACY_ROUTES:

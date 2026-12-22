@@ -449,7 +449,7 @@
       ]
     }
   ],
-  "updatedOn": "2026-12-11",
+  "updatedOn": "2026-12-22",
   "snapshots": [
     {
       "id": "2026-12-11-colagem-azul",
@@ -469,6 +469,34 @@
         "mobileViewport": "2026-12-11-colagem-azul-home-pt-mobile-viewport.webp"
       },
       "showMobile": true
+    },
+    {
+      "id": "2026-12-18-2f969b3",
+      "date": "2026-12-18",
+      "source": "git",
+      "baseCommit": "2f969b3672cfab3ca78efa86090c700378e47e9e",
+      "kind": "capture",
+      "title": "Colagem com quatro cases em cores",
+      "capturedOn": "2026-12-22",
+      "browser": "159.0.8154.113",
+      "images": {
+        "desktop": "2026-12-18-2f969b3-home-pt-desktop.webp",
+        "desktopViewport": "2026-12-18-2f969b3-home-pt-desktop-viewport.webp"
+      }
+    },
+    {
+      "id": "2026-12-22-seis-cases",
+      "date": "2026-12-22",
+      "source": "working-tree",
+      "baseCommit": "2f969b3672cfab3ca78efa86090c700378e47e9e",
+      "kind": "capture",
+      "title": "Colagem com seis cases, incluindo Percepta e Muse Interaction",
+      "capturedOn": "2026-12-22",
+      "browser": "159.0.8154.113",
+      "images": {
+        "desktop": "2026-12-22-seis-cases-home-pt-desktop.webp",
+        "desktopViewport": "2026-12-22-seis-cases-home-pt-desktop-viewport.webp"
+      }
     }
   ]
 }

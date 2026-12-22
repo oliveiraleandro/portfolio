@@ -31,29 +31,24 @@ visual = {
 }
 
 
-def preview(entry, device, label):
+def preview(entry):
     images = entry["images"]
-    description = escape(f"Home em português — {entry['title']}, {label}")
-    return f'''<figure class="evolution-{device}"><a class="figure-image-link" href="{asset}{images[device]}" target="_blank" rel="noopener" aria-label="Ampliar: {description}"><img src="{asset}{images[device + "Viewport"]}" width="{1440 if device == "desktop" else 390}" height="{1000 if device == "desktop" else 844}" loading="lazy" alt="{description}"></a></figure>'''
+    description = escape(f"Home em português — {entry['title']}, desktop")
+    return f'''<figure class="evolution-desktop"><a class="figure-image-link" href="{asset}{images["desktop"]}" target="_blank" rel="noopener" aria-label="Ampliar: {description}"><img src="{asset}{images["desktopViewport"]}" width="1440" height="1000" loading="lazy" alt="{description}"></a></figure>'''
 
 
 items = []
 for entry in data["commits"] + data.get("snapshots", []):
     if entry.get("id") is None and entry["sha"][:7] not in visual:
         continue
-    captures = "".join(
-        preview(view, "desktop", "desktop")
-        + (preview(view, "mobile", "celular") if view.get("showMobile") else "")
-        for view in entry.get("themes", [entry])
-    )
+    captures = "".join(preview(view) for view in entry.get("themes", [entry]))
     items.append(
         f'<li class="evolution-step"><div class="evolution-captures">{captures}</div></li>'
     )
 
-references = "".join(
-    f'''<figure class="evolution-{device} evolution-reference"><a class="figure-image-link" href="{asset}2026-09-14-c623256-reference-{device}.webp" target="_blank" rel="noopener" aria-label="Ampliar referência inicial de design, {label}"><img src="{asset}2026-09-14-c623256-reference-{device}.webp" loading="lazy" alt="Referência inicial de design da home, {label}; não é uma captura do site"></a></figure>'''
-    for device, label in [("desktop", "desktop")]
-)
+references = f'''<figure class="evolution-desktop evolution-reference"><a class="figure-image-link" href="{asset}2026-09-14-c623256-reference-desktop.webp" target="_blank" rel="noopener" aria-label="Ampliar referência inicial de design, desktop"><img src="{asset}2026-09-14-c623256-reference-desktop.webp" loading="lazy" alt="Referência inicial de design da home, desktop; não é uma captura do site"></a></figure>'''
+
+
 def render_timeline():
     return f'<li class="evolution-step"><div class="evolution-captures">{references}</div></li>\n' + "".join(items)
 

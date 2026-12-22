@@ -81,6 +81,18 @@ class ContentTests(unittest.TestCase):
                 with patch('site_content.ROOT', Path(directory)), self.assertRaises(ValueError):
                     read_case(path)
 
+    def test_only_drafts_allow_an_empty_body(self):
+        source = (ROOT / 'projects/datacare/content.md').read_text()
+        header, _ = source.split('\n+++\n', 1)
+        with tempfile.TemporaryDirectory() as directory, patch('site_content.ROOT', Path(directory)):
+            path = Path(directory) / 'content.md'
+            raw = header + '\n+++\n\n# Datacare'
+            path.write_text(raw)
+            with self.assertRaises(ValueError):
+                read_case(path)
+            path.write_text(raw.replace('+++\n', '+++\ndraft = true\n', 1))
+            self.assertEqual(read_case(path)['body'], '')
+
     def test_markup_is_escaped_and_unsafe_links_rejected(self):
         self.assertEqual(inline('<script>'), '&lt;script&gt;')
         self.assertIn('<em>texto</em>', inline('_texto_'))

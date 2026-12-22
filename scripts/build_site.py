@@ -58,7 +58,7 @@ def generate_outputs():
     home = load_home(cases)
     outputs = {ROOT / 'projects' / slug / 'index.html': render_case(case, cases, home)
                for slug, case in cases.items()}
-    outputs.update(build_outputs(home))
+    outputs.update(build_outputs(home, outputs))
     validate_outputs(outputs)
     return outputs
 

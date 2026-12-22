@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$page_title — $site_name</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png?v=orelega">
+  <meta name="description" content="$description">
+  <meta property="og:title" content="$page_title — $site_name">
+  <meta property="og:description" content="$description">
+  <meta property="og:type" content="website">
+  <!-- TODO: definir domínio público para canonical e og:url; adicionar og:image com URL absoluta de um asset real. -->
+  <link rel="stylesheet" href="../../css/cases/base.css">
+  <link rel="stylesheet" href="../../css/cases/header.css">
+  <link rel="stylesheet" href="../../css/cases/article.css">
+  <script src="../../js/contact.js" defer></script>
+
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="stylesheet" href="../../css/cases/footer.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header container">
+  <a href="../../index.html?voltar=$slug" class="identity"><span>$site_name</span><span class="role">$site_role</span></a>
+  <div class="header-actions">
+    <a class="text-link home-link" href="../../index.html?voltar=$slug"><span aria-hidden="true">←</span> Página inicial</a>
+  </div>
+</header>
+<main id="conteudo"><article class="case $slug">
+<figure class="case-figure interface-cover">
+<a class="figure-image-link" href="images/01.png" target="_blank" rel="noopener"><img src="images/01.png" alt="$alt_1" width="1440" height="900" fetchpriority="high" decoding="sync"></a>
+</figure>
+<header class="case-hero container">
+<h1>$title</h1>
+<ul class="tags">$tags</ul>
+<div class="case-intro">
+$body
+</div>
+</header>
+<div class="case-body container">
+<figure class="case-figure">
+<a class="figure-image-link" href="images/02.png" target="_blank" rel="noopener"><img src="images/02.png" alt="$alt_2" width="1440" height="900" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="case-figure">
+<a class="figure-image-link" href="images/03.png" target="_blank" rel="noopener"><img src="images/03.png" alt="$alt_3" width="1440" height="900" loading="lazy" decoding="async"></a>
+</figure>
+</div>
+<nav class="case-list container" aria-label="Cases"><p class="eyebrow">Cases</p><ul>$case_links</ul></nav></article></main>
+$footer
+</body>
+</html>

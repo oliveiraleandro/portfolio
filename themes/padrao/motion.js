@@ -96,7 +96,7 @@
   });
   stage.addEventListener('pointerleave', () => pan(0, 0));
 
-  // A ordem no documento segue as duas linhas da composição.
+
   const keys = { arrowleft: -1, a: -1, arrowright: 1, d: 1,
                  arrowup: -2, w: -2, arrowdown: 2, s: 2 };
   document.addEventListener('keydown', event => {
@@ -107,11 +107,11 @@
     if (current < 0 && document.activeElement !== document.body) return;
     event.preventDefault();
     // Volta à outra ponta ao alcançar a borda da linha ou coluna.
-    const columns = 2;
+    const columns = matchMedia('(max-width: 700px)').matches ? 2 : 3;
     const row = Math.floor(current / columns) * columns;
     const next = current < 0 ? 0 : Math.abs(step) === 1
       ? row + (current + step + columns) % columns
-      : (current + step + cards.length) % cards.length;
+      : (current + Math.sign(step) * columns + cards.length) % cards.length;
     cards[next].focus();
   });
 
@@ -126,6 +126,8 @@
     datacare: ['right', 'bottom', 'top', 'left'],
     iconatus: ['top', 'bottom'],
     cervello: ['top', 'right', 'left', 'bottom'],
+    percepta: ['bottom', 'top', 'left', 'right'],
+    'muse-interaction': ['right', 'bottom', 'left', 'top'],
     sebrae: ['bottom', 'right', 'left']
   };
 

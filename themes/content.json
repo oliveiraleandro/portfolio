@@ -20,7 +20,7 @@
     "board_caption_description": "Uma solução no-code para configurar fluxos de validação e tratamento de dados, simplificando o trabalho diário dos usuários sem exigir programação."
   },
   "featured": "datacare",
-  "archive": ["iconatus", "cervello", "sebrae"],
+  "archive": ["iconatus", "percepta", "cervello", "muse-interaction", "sebrae"],
   "experiment": "portfolio-evolution",
   "collage": {
     "linkedin": "https://www.linkedin.com/in/leandro123456789/",
@@ -38,10 +38,22 @@
         "alt": "Página de busca de imóveis da Iconatus."
       },
       {
+        "case": "percepta",
+        "crop": [1440, 900, 45, 261, 1350, 433],
+        "image": "projects/percepta/images/01.png",
+        "alt": "Círculo cromático"
+      },
+      {
         "case": "cervello",
         "crop": [1210, 553, 47, 280, 497, 264],
         "image": "projects/cervello/images/cervello.png",
         "alt": "Resumo de chamado no Cervello."
+      },
+      {
+        "case": "muse-interaction",
+        "crop": [1440, 900, 374, 159, 678, 241],
+        "image": "projects/muse-interaction/images/01.png",
+        "alt": "Programação"
       },
       {
         "case": "sebrae",
@@ -58,10 +70,6 @@
       {
         "label": "Portfólio e sua evolução",
         "url": "https://oliveiraleandro.github.io/portfolio/projects/portfolio-evolution/index.html"
-      },
-      {
-        "label": "Gerador de paleta para visualização de dados",
-        "url": "https://oliveiraleandro.github.io/percepta/"
       }
     ]
   }

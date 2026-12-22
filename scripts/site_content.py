@@ -65,19 +65,23 @@ def read_case(path):
             raise ValueError('O arquivo deve começar com +++ e os campos TOML.')
         header, markdown = raw[4:].split('\n+++\n', 1)
         data = tomllib.loads(header)
-        for key in ('name', 'page_title', 'description'):
+        draft = data.get('draft') is True
+        for key in ('name', 'page_title'):
             required_text(data, key, path)
+        if not draft:
+            required_text(data, 'description', path)
         tags = data.get('tags')
-        if not isinstance(tags, list) or not tags or any(not isinstance(t, str) or not t.strip() for t in tags):
+        if not isinstance(tags, list) or (not draft and not tags) or any(not isinstance(t, str) or not t.strip() for t in tags):
             raise ValueError('tags deve conter textos não vazios.')
         card = data.get('card')
         if not isinstance(card, dict):
             raise ValueError('Seção [card] ausente.')
-        for key in ('description', 'image'):
-            required_text(card, key, path)
+        required_text(card, 'image', path)
+        if not draft:
+            required_text(card, 'description', path)
         markdown = markdown.strip()
-        title, body = markdown.split('\n\n', 1)
-        if not title.startswith('# ') or not title[2:].strip() or not body.strip():
+        title, _, body = markdown.partition('\n\n')
+        if not title.startswith('# ') or not title[2:].strip() or (not draft and not body.strip()):
             raise ValueError('Informe # Título, uma linha em branco e os parágrafos do case.')
         data['title'] = title[2:]
         data['body'] = body
@@ -129,7 +133,8 @@ def load_home(cases=None):
 def render_case(case, cases, home):
     from build_footer import apply_footer
     slug = case['slug']
-    template = Template((ROOT / 'templates/cases' / f'{slug}.html').read_text())
+    layout = 'gallery' if case.get('layout') == 'gallery' else slug
+    template = Template((ROOT / 'templates/cases' / f'{layout}.html').read_text())
     fields = {key: escape(value) for key, value in case.items() if isinstance(value, str)}
     fields.update(site_name=escape(home['name']), site_role=escape(home['role']),
                   title=inline(case['title']), tags=''.join(f'<li>{escape(t)}</li>' for t in case['tags']))
